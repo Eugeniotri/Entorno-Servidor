@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UF1 Completa · Introducción al lado servidor</title>
+  <meta name="description"
+    content="UF1 completa con estilo visual moderno: teoría, resumen, chuleta y test autocorregible." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #121a31;
+      --panel: rgba(255, 255, 255, .08);
+      --border: rgba(255, 255, 255, .14);
+      --text: #eef2ff;
+      --muted: #b7c0e0;
+      --accent: #78a6ff;
+      --accent2: #6ef3d6;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --okbg: rgba(34, 197, 94, .12);
+      --badbg: rgba(239, 68, 68, .12);
+      --warn: #f59e0b;
+      --warnbg: rgba(245, 158, 11, .12);
+      --shadow: 0 18px 44px rgba(0, 0, 0, .28);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(120, 166, 255, .18), transparent 30%),
+        radial-gradient(circle at 85% 15%, rgba(110, 243, 214, .16), transparent 24%),
+        linear-gradient(160deg, var(--bg), var(--bg2));
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto
+    }
+
+    .hero {
+      padding: 42px 0 26px
+    }
+
+    .hero-box {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .04));
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      border-radius: 32px;
+      padding: 34px;
+    }
+
+    .hero-box::before,
+    .hero-box::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    .hero-box::before {
+      width: 230px;
+      height: 230px;
+      background: rgba(120, 166, 255, .17);
+      right: -60px;
+      top: -60px
+    }
+
+    .hero-box::after {
+      width: 180px;
+      height: 180px;
+      background: rgba(110, 243, 214, .14);
+      left: -45px;
+      bottom: -55px
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      font-weight: 800;
+      font-size: .92rem;
+      letter-spacing: .02em
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 1.05
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 860px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      transition: .2s ease;
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, .11)
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(120, 166, 255, .22), rgba(110, 243, 214, .14));
+      border-color: rgba(120, 166, 255, .35)
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+      padding-bottom: 46px
+    }
+
+    @media (max-width:980px) {
+      .layout {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .sidebar {
+      padding: 18px;
+      position: sticky;
+      top: 16px;
+      align-self: start
+    }
+
+    .sidebar h2 {
+      margin: 4px 0 14px;
+      font-size: 1.05rem
+    }
+
+    .nav {
+      display: grid;
+      gap: 10px
+    }
+
+    .nav a {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: rgba(255, 255, 255, .08)
+    }
+
+    .nav a span {
+      display: block;
+      font-size: .83rem;
+      color: #8ed7c8;
+      margin-top: 4px
+    }
+
+    .content {
+      display: grid;
+      gap: 22px
+    }
+
+    .section {
+      padding: 24px
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem
+    }
+
+    .section h3 {
+      margin: 22px 0 10px;
+      font-size: 1.08rem;
+      color: #dce8ff
+    }
+
+    .lead {
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.7
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 0
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: #dbeafe;
+      font-size: .92rem
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    @media (max-width:900px) {
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px
+    }
+
+    .mini-card h4 {
+      margin: 0 0 10px;
+      font-size: 1rem
+    }
+
+    .mini-card p,
+    .mini-card li {
+      color: var(--muted)
+    }
+
+    ul {
+      margin: 10px 0 0 18px;
+      padding: 0
+    }
+
+    li {
+      margin: 8px 0;
+      line-height: 1.6
+    }
+
+    .memory-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(120, 166, 255, .12);
+      border: 1px solid rgba(120, 166, 255, .26)
+    }
+
+    .memory-box strong {
+      color: #fff
+    }
+
+    .code {
+      margin-top: 12px;
+      background: #09101f;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 18px;
+      padding: 16px;
+      overflow: auto;
+      color: #d7e5ff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+      font-size: .95rem
+    }
+
+    .warning {
+      border-left: 4px solid var(--warn);
+      background: var(--warnbg);
+      border-radius: 0 16px 16px 0;
+      padding: 14px 16px;
+      color: #fde7b0;
+      margin-top: 12px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--border)
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    th {
+      background: rgba(255, 255, 255, .06);
+      color: #eaf1ff
+    }
+
+    td {
+      color: var(--muted)
+    }
+
+    tr:last-child td {
+      border-bottom: none
+    }
+
+    .score-box {
+      position: sticky;
+      top: 12px;
+      z-index: 3;
+      background: #0d162d;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px
+    }
+
+    .score-box strong {
+      font-size: 1.06rem
+    }
+
+    .score-box p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: .94rem
+    }
+
+    .question {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(255, 255, 255, .04);
+      margin-bottom: 16px
+    }
+
+    .question h4 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      line-height: 1.45
+    }
+
+    .options {
+      display: grid;
+      gap: 8px
+    }
+
+    .option {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .04);
+      cursor: pointer;
+      transition: .18s ease;
+      color: #dbe7ff
+    }
+
+    .option:hover {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(120, 166, 255, .28)
+    }
+
+    .option input {
+      margin-right: 8px
+    }
+
+    .option.correct-mark {
+      border-color: rgba(34, 197, 94, .4);
+      background: var(--okbg)
+    }
+
+    .option.wrong-mark {
+      border-color: rgba(239, 68, 68, .4);
+      background: var(--badbg)
+    }
+
+    .result {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      white-space: pre-line;
+      line-height: 1.5
+    }
+
+    .result.ok {
+      display: block;
+      background: var(--okbg);
+      border: 1px solid rgba(34, 197, 94, .35);
+      color: #baf7cf
+    }
+
+    .result.bad {
+      display: block;
+      background: var(--badbg);
+      border: 1px solid rgba(239, 68, 68, .34);
+      color: #ffd0d0
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #4f7fff, #58d6c1);
+      color: white
+    }
+
+    .secondary-btn {
+      background: #e5e7eb;
+      color: #111827
+    }
+
+    .final-result {
+      margin-top: 16px;
+      display: none;
+      padding: 14px 16px;
+      border-radius: 16px;
+      white-space: pre-line
+    }
+
+    .final-result.good {
+      display: block;
+      background: var(--okbg);
+      border: 1px solid rgba(34, 197, 94, .35);
+      color: #baf7cf
+    }
+
+    .final-result.bad {
+      display: block;
+      background: var(--badbg);
+      border: 1px solid rgba(239, 68, 68, .34);
+      color: #ffd0d0
+    }
+
+    .footer {
+      padding: 10px 0 40px;
+      color: var(--muted);
+      text-align: center
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-box panel">
+        <div class="eyebrow">UF1 · Introducción al lado servidor</div>
+        <h1>UF1 </h1>
+        <p>
+          He pasado tu contenido de la UF1 al diseño oscuro y más moderno de la UF2:
+          resumen, teoría estructurada, chuleta final y test autocorregible.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#resumen">Empezar a estudiar</a>
+          <a class="btn" href="#test">Ir al cuestionario</a>
+          <a class="btn" href="index.html">Volver al índice</a>
+        </div>
+        <div class="chips">
+          <span class="chip">Web 1.0</span>
+          <span class="chip">Web 1.5</span>
+          <span class="chip">Web 2.0</span>
+          <span class="chip">Web3</span>
+          <span class="chip">Cliente-servidor</span>
+          <span class="chip">3 capas</span>
+          <span class="chip">PHP y entorno</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar panel">
+      <h2>Mapa rápido</h2>
+      <nav class="nav">
+        <a href="#resumen">Resumen general<span>Lo más importante de la UF1</span></a>
+        <a href="#evolucion">1. Evolución web<span>Web 1.0, 1.5, 2.0 y Web3</span></a>
+        <a href="#arquitecturas">2. Arquitecturas<span>Cliente-servidor y 3 capas</span></a>
+        <a href="#lenguajes">3. Frontend y backend<span>Lenguajes, frameworks y etapas</span></a>
+        <a href="#entorno">4. Entorno<span>xAMP, htdocs, localhost, php.ini</span></a>
+        <a href="#memoria">Chuleta final<span>Lo que debes memorizar</span></a>
+        <a href="#test">Test completo<span>Preguntas de la UF1</span></a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <section class="section panel" id="resumen">
+        <h2>Resumen general de la UF1</h2>
+        <p class="lead">
+          La UF1 presenta la evolución de las aplicaciones web, la arquitectura cliente-servidor,
+          el modelo de 3 capas, la diferencia entre front-end y back-end, los lenguajes de servidor
+          y la preparación del entorno de desarrollo con PHP, Apache y xAMP.
+        </p>
+        <div class="grid-3">
+          <article class="mini-card">
+            <h4>Bloque 1 · Evolución</h4>
+            <ul>
+              <li>Web 1.0 = estática</li>
+              <li>Web 1.5 = dinámica</li>
+              <li>Web 2.0 = social e interactiva</li>
+              <li>Web3 = distribuida</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Bloque 2 · Arquitecturas</h4>
+            <ul>
+              <li>Cliente-servidor = 2 capas</li>
+              <li>3 capas = presentación + lógica + datos</li>
+              <li>HTTP/HTTPS, DNS, TCP/IP</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Bloque 3 · Desarrollo</h4>
+            <ul>
+              <li>Frontend = HTML, CSS, JS</li>
+              <li>Backend = PHP, Java, Python...</li>
+              <li>xAMP, htdocs, localhost, php.ini</li>
+            </ul>
+          </article>
+        </div>
+        <div class="memory-box"><strong>Idea clave:</strong> UF1 = base conceptual del desarrollo web del lado servidor.
+        </div>
+      </section>
+
+      <section class="section panel" id="evolucion">
+        <h2>1. Evolución de las aplicaciones web</h2>
+        <div class="grid-2">
+          <article class="mini-card">
+            <h4>Web 1.0</h4>
+            <ul>
+              <li>Páginas estáticas.</li>
+              <li>Mismo contenido para todos.</li>
+              <li>HTML + CSS + algo de JavaScript.</li>
+              <li>CGI en servidor, hoy en desuso.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Web 1.5</h4>
+            <ul>
+              <li>Páginas dinámicas.</li>
+              <li>Uso de PHP, ASP, JSP.</li>
+              <li>Consulta a bases de datos.</li>
+              <li>GET y POST como métodos básicos.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="mini-card">
+            <h4>Web 2.0</h4>
+            <ul>
+              <li>Web social e interactiva.</li>
+              <li>AJAX, HTML5, JSON, XML.</li>
+              <li>Redes sociales y aplicaciones más ricas.</li>
+              <li>Desaparecen tecnologías como Flash.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Web3</h4>
+            <ul>
+              <li>Internet distribuida.</li>
+              <li>Blockchain y descentralización.</li>
+              <li>Mayor control del usuario sobre sus datos.</li>
+              <li>Relacionada con tokens, criptomonedas y metaverso.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="memory-box"><strong>Memoriza:</strong> 1.0 = estática · 1.5 = dinámica · 2.0 = social · Web3 =
+          distribuida.</div>
+        <div class="warning"><strong>Trampa:</strong> las páginas dinámicas aparecen en la <strong>Web 1.5</strong>, no
+          en la 2.0.</div>
+      </section>
+
+      <section class="section panel" id="arquitecturas">
+        <h2>2. Arquitecturas de las aplicaciones web</h2>
+        <div class="grid-2">
+          <article class="mini-card">
+            <h4>Cliente-servidor</h4>
+            <ul>
+              <li>Modelo de 2 capas.</li>
+              <li>Cliente pide, servidor responde.</li>
+              <li>Se apoya en TCP/IP.</li>
+              <li>HTTP y HTTPS para la web.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Arquitectura de 3 capas</h4>
+            <ul>
+              <li>Presentación (frontend)</li>
+              <li>Lógica o negocio (backend)</li>
+              <li>Datos (base de datos)</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>Protocolos que debes conocer</h3>
+        <table>
+          <tr>
+            <th>Protocolo</th>
+            <th>Uso</th>
+            <th>Dato clave</th>
+          </tr>
+          <tr>
+            <td>HTTP</td>
+            <td>Web</td>
+            <td>Puerto 80</td>
+          </tr>
+          <tr>
+            <td>HTTPS</td>
+            <td>Web segura</td>
+            <td>Puerto 443</td>
+          </tr>
+          <tr>
+            <td>DNS</td>
+            <td>Traduce dominio a IP</td>
+            <td>Puerto 53</td>
+          </tr>
+          <tr>
+            <td>SMTP</td>
+            <td>Correo</td>
+            <td>Envío de emails</td>
+          </tr>
+          <tr>
+            <td>FTP</td>
+            <td>Archivos</td>
+            <td>Transferencia</td>
+          </tr>
+          <tr>
+            <td>TCP/IP</td>
+            <td>Base de Internet</td>
+            <td>Familia de protocolos</td>
+          </tr>
+        </table>
+
+        <div class="memory-box"><strong>Memoriza:</strong> 3 capas = presentación + lógica + datos.</div>
+      </section>
+
+      <section class="section panel" id="lenguajes">
+        <h2>3. Lenguajes del lado servidor</h2>
+        <div class="grid-2">
+          <article class="mini-card">
+            <h4>Front-end</h4>
+            <ul>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>UI = interfaz · UX = experiencia</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Back-end</h4>
+            <ul>
+              <li>PHP</li>
+              <li>Java EE</li>
+              <li>Python</li>
+              <li>C#, Ruby, Perl...</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>Clasificaciones importantes</h3>
+        <ul>
+          <li><strong>FatClient</strong>: más peso en el cliente.</li>
+          <li><strong>ThinClient</strong>: cliente ligero, más trabajo en el servidor.</li>
+          <li><strong>Framework</strong>: conjunto de herramientas para desarrollar más rápido.</li>
+          <li>Ejemplos: Laravel, Django, Spring, Rails, ASP.NET.</li>
+        </ul>
+
+        <h3>Etapas del desarrollo</h3>
+        <table>
+          <tr>
+            <th>Etapa</th>
+            <th>Qué se hace</th>
+          </tr>
+          <tr>
+            <td>Desarrollo</td>
+            <td>Se programan nuevas funcionalidades.</td>
+          </tr>
+          <tr>
+            <td>Pruebas</td>
+            <td>Se validan y comprueban.</td>
+          </tr>
+          <tr>
+            <td>Preproducción</td>
+            <td>Se hacen pruebas funcionales y formación.</td>
+          </tr>
+          <tr>
+            <td>Producción</td>
+            <td>Se despliega la aplicación.</td>
+          </tr>
+        </table>
+
+        <div class="memory-box"><strong>Memoriza:</strong> Frontend = lo que ves · Backend = lo que procesa.</div>
+      </section>
+
+      <section class="section panel" id="entorno">
+        <h2>4. Preparación del entorno de desarrollo</h2>
+        <div class="grid-3">
+          <article class="mini-card">
+            <h4>xAMP</h4>
+            <ul>
+              <li>Apache + MySQL/MariaDB + PHP</li>
+              <li>LAMP = Linux</li>
+              <li>MAMP = Mac</li>
+              <li>WAMP = Windows</li>
+              <li>XAMPP = multiplataforma</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Rutas y acceso</h4>
+            <ul>
+              <li><code>htdocs</code> = carpeta web</li>
+              <li><code>localhost</code> o <code>127.0.0.1</code></li>
+              <li>HTTP = 80</li>
+              <li>HTTPS = 443</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>PHP</h4>
+            <ul>
+              <li><code>php.ini</code> = configuración</li>
+              <li><code>phpinfo()</code> muestra la configuración</li>
+              <li>IDE recomendado: Visual Studio Code</li>
+            </ul>
+          </article>
+        </div>
+
+        <pre class="code"><code>&lt;?php
+phpinfo();
+?&gt;</code></pre>
+
+        <div class="warning"><strong>Trampa:</strong> tocar mal <code>php.ini</code> puede romper la configuración de
+          PHP.</div>
+      </section>
+
+      <section class="section panel" id="memoria">
+        <h2>Chuleta final de examen</h2>
+        <div class="grid-3">
+          <article class="mini-card">
+            <h4>Evolución</h4>
+            <ul>
+              <li>1.0 = estática</li>
+              <li>1.5 = dinámica</li>
+              <li>2.0 = social</li>
+              <li>Web3 = distribuida</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Arquitectura</h4>
+            <ul>
+              <li>Cliente-servidor = 2 capas</li>
+              <li>3 capas = presentación + lógica + datos</li>
+              <li>DNS = dominio a IP</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Entorno</h4>
+            <ul>
+              <li>xAMP = Apache + MySQL + PHP</li>
+              <li>htdocs = carpeta web</li>
+              <li>localhost = servidor local</li>
+              <li>php.ini = configuración</li>
+            </ul>
+          </article>
+        </div>
+        <div class="memory-box"><strong>Resumen ultra rápido:</strong> UF1 explica qué es el desarrollo web del lado
+          servidor, cómo ha evolucionado la web, cómo se organizan cliente y servidor y qué hace falta para empezar a
+          programar con PHP.</div>
+      </section>
+
+      <section class="section panel" id="test">
+        <h2>Test autocorregible completo</h2>
+        <div class="score-box">
+          <strong>Aciertos: <span id="score">0</span> / <span id="total">0</span></strong>
+          <p>Marca una respuesta y verás al momento si está bien. Si fallas, aparece la correcta y la explicación.</p>
+        </div>
+
+        <div id="quiz"></div>
+
+        <div class="quiz-actions">
+          <button class="primary-btn" onclick="showFinalScore()">Ver resultado final</button>
+          <button class="secondary-btn" onclick="resetQuiz()">Reiniciar test</button>
+        </div>
+
+        <div id="finalResult" class="final-result"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">UF1 completa · resumen + teoría + práctica interactiva</footer>
+
+  <script>
+    const questions = [
+      { text: '¿Qué caracteriza a la Web 1.0?', options: ['Uso de bases de datos', 'Páginas dinámicas', 'Páginas estáticas', 'Uso de blockchain'], correct: 2, why: 'La Web 1.0 se basa en páginas estáticas.' },
+      { text: '¿Qué lenguaje NO es del lado servidor en este tema?', options: ['PHP', 'JSP', 'JavaScript', 'ASP.NET'], correct: 2, why: 'En este tema, JavaScript se considera lenguaje del lado cliente.' },
+      { text: '¿Cuál es la principal diferencia entre GET y POST?', options: ['GET es más seguro', 'POST envía datos en la URL', 'GET muestra datos en la URL', 'POST no permite enviar archivos'], correct: 2, why: 'GET añade información a la URL; POST no la muestra en la URL.' },
+      { text: '¿Qué tecnología permitió aplicaciones web más interactivas?', options: ['CGI', 'AJAX', 'HTML 1.0', 'FTP'], correct: 1, why: 'AJAX permitió intercambiar datos sin recargar toda la página.' },
+      { text: '¿Qué caracteriza a la Web3?', options: ['Páginas estáticas', 'Centralización', 'Descentralización', 'Uso de CGI'], correct: 2, why: 'La Web3 se relaciona con descentralización y blockchain.' },
+      { text: 'Una ventaja de los sistemas AS400 es:', options: ['Uso de estándares modernos', 'Fácil migración', 'Alta estabilidad', 'Uso de blockchain'], correct: 2, why: 'Los AS400 destacan por su estabilidad.' },
+      { text: '¿Qué protocolo traduce nombres de dominio a IP?', options: ['HTTP', 'DNS', 'FTP', 'SMTP'], correct: 1, why: 'DNS convierte dominios en direcciones IP.' },
+      { text: '¿En qué puerto funciona DNS?', options: ['80', '21', '53', '443'], correct: 2, why: 'DNS utiliza el puerto 53.' },
+      { text: '¿Qué protocolo se usa para enviar correos?', options: ['HTTP', 'SMTP', 'FTP', 'DNS'], correct: 1, why: 'SMTP se utiliza para enviar correos.' },
+      { text: '¿Cuántas capas tiene la arquitectura cliente-servidor clásica?', options: ['1', '2', '3', '4'], correct: 1, why: 'Tiene dos capas: cliente y servidor.' },
+      { text: '¿Cuál NO es una capa de la arquitectura de 3 niveles?', options: ['Presentación', 'Lógica', 'Red', 'Datos'], correct: 2, why: 'Las capas son presentación, lógica y datos.' },
+      { text: 'Una ventaja de la arquitectura de 3 capas es:', options: ['Menos seguridad', 'Menos flexibilidad', 'Mayor modularidad', 'Menos rendimiento'], correct: 2, why: 'Separar capas mejora modularidad y mantenimiento.' },
+      { text: '¿Qué lenguaje pertenece al front-end?', options: ['PHP', 'Java', 'JavaScript', 'C#'], correct: 2, why: 'JavaScript forma parte del lado cliente.' },
+      { text: '¿Qué lenguaje es del lado servidor?', options: ['HTML', 'CSS', 'PHP', 'XML'], correct: 2, why: 'PHP es del lado servidor.' },
+      { text: '¿Qué significa UX?', options: ['User XML', 'User Experience', 'User Execution', 'User Extension'], correct: 1, why: 'UX significa experiencia de usuario.' },
+      { text: '¿Qué tipo de tecnología es PHP?', options: ['Servlet', 'Lenguaje de scripting', 'Framework', 'Base de datos'], correct: 1, why: 'PHP se estudia como lenguaje de scripting del lado servidor.' },
+      { text: '¿Qué es un framework?', options: ['Un sistema operativo', 'Un lenguaje', 'Un conjunto de herramientas', 'Un servidor'], correct: 2, why: 'Un framework acelera el desarrollo con herramientas y bibliotecas.' },
+      { text: '¿Cuál es el orden correcto de desarrollo?', options: ['Producción → Test → Desarrollo', 'Desarrollo → Test → Producción', 'Test → Desarrollo → Producción', 'Desarrollo → Producción → Test'], correct: 1, why: 'Se desarrolla, se prueba y luego se despliega.' },
+      { text: 'En FatClient:', options: ['Todo está en el servidor', 'El cliente tiene más carga', 'No hay servidor', 'Solo hay base de datos'], correct: 1, why: 'FatClient significa que el cliente asume más peso.' },
+      { text: '¿Qué incluye un stack xAMP?', options: ['HTML y CSS', 'Apache, MySQL y PHP', 'Java y Python', 'Git y Docker'], correct: 1, why: 'xAMP se basa en Apache, MySQL/MariaDB y PHP.' },
+      { text: '¿Dónde se guardan los archivos web en XAMPP?', options: ['/bin', '/config', 'htdocs', 'system32'], correct: 2, why: 'La carpeta web habitual es htdocs.' },
+      { text: '¿Qué dirección se usa para acceder en local?', options: ['8.8.8.8', 'localhost', '192.168.0.1', 'ftp://'], correct: 1, why: 'localhost o 127.0.0.1 apuntan al equipo local.' },
+      { text: '¿Qué archivo configura PHP?', options: ['config.php', 'php.ini', 'settings.xml', 'http.conf'], correct: 1, why: 'php.ini es el archivo de configuración de PHP.' },
+      { text: '¿Qué puerto usa HTTP por defecto?', options: ['21', '22', '80', '443'], correct: 2, why: 'HTTP usa por defecto el puerto 80.' },
+      { text: '¿Qué es Visual Studio Code?', options: ['Un servidor', 'Un lenguaje', 'Un IDE', 'Una base de datos'], correct: 2, why: 'Visual Studio Code es un editor/IDE.' },
+      { text: '¿Qué hace phpinfo()?', options: ['Ejecuta SQL', 'Muestra configuración de PHP', 'Crea bases de datos', 'Compila código'], correct: 1, why: 'phpinfo() muestra la configuración actual de PHP.' },
+      { text: '¿Cuál de los siguientes es un sistema de gestión de base de datos ampliamente utilizado en entornos web?', options: ['Microsoft SQL Server', 'IBM DB2', 'Oracle Database', 'MySQL'], correct: 3, why: 'MySQL es muy típico en entornos web de este temario.' },
+      { text: '¿Qué alias utilizamos para probar nuestros programas PHP?', options: ['localweb', 'hostweb', 'hostname', 'localhost'], correct: 3, why: 'localhost es el alias habitual del servidor local.' },
+      { text: '¿Qué SGBDR instalamos con el metapaquete lamp-server^?', options: ['IBM DB2', 'MySQL', 'Oracle Database', 'Microsoft SQL Server'], correct: 1, why: 'Tradicionalmente LAMP incluye MySQL.' },
+      { text: '¿Cuál es el propósito del lado servidor en una aplicación web?', options: ['Manejar la interfaz de usuario', 'Controlar la interacción del usuario con la página', 'Procesar y gestionar los datos de la aplicación', 'Determinar el diseño y la estructura visual del sitio'], correct: 2, why: 'El backend procesa datos y lógica de la aplicación.' },
+      { text: '¿En qué etapa se comenzaron a utilizar páginas web dinámicas?', options: ['Web 2.0', 'Web3', 'Web 1.0', 'Web 1.5'], correct: 3, why: 'Las páginas dinámicas aparecen en la Web 1.5.' },
+      { text: '¿Qué lenguaje de servidor podemos utilizar en nuestros desarrollos web?', options: ['Todas son correctas', 'C', 'Java EE', 'PHP'], correct: 0, why: 'En el temario aparecen varios lenguajes válidos de servidor.' },
+      { text: '¿Cuál es la arquitectura con más capas de las aplicaciones web?', options: ['De tres: el frontend, el backend y la base de datos', 'De dos: del frontal y el dashboard', 'De cuatro: una web cliente, un dasboard al servidor, de un SBGDR y de criptomonedas', 'De una: la aplicación web'], correct: 0, why: 'La más completa vista es la de 3 capas.' },
+      { text: '¿Qué protocolos utiliza la arquitectura cliente-servidor?', options: ['No utiliza protocolos', 'ARP y RARP', 'TCP/IP', 'Cliente-servidor'], correct: 2, why: 'Funciona sobre la familia TCP/IP.' },
+      { text: '¿A partir de qué etapa de la web existe comunicación distribuida?', options: ['Web3', 'Web 2.0', 'Web 1.0', 'Web 1.5'], correct: 0, why: 'La comunicación distribuida se asocia a Web3.' },
+      { text: '¿Cuál es el archivo de configuración de PHP?', options: ['php.ini', 'myphp.conf', 'php.conf', 'myphp.ini'], correct: 0, why: 'El archivo correcto es php.ini.' },
+      { text: '¿Qué versión de HTML da fin a la web 2.0?', options: ['3', '4', '5', '2'], correct: 2, why: 'HTML5 marca el fin de la etapa Web 2.0 en el tema.' },
+      { text: '¿Qué tecnologías suelen desarrollarse en el lado cliente de una aplicación web?', options: ['Java', 'Todas son correctas', 'UX/UI', 'HTML5 y CSS3'], correct: 3, why: 'En el lado cliente se trabaja con HTML5, CSS3 y JavaScript.' },
+      { text: '¿Qué tecnologías se han de desarrollar en la parte del cliente?', options: ['UX/UI', 'Ninguna es correcta', 'HTML5 y CSS3', 'El código Java'], correct: 2, why: 'HTML5 y CSS3 forman parte del frontend.' },
+      { text: '¿Qué lenguajes de servidor se pueden utilizar en el desarrollo web?', options: ['Todas las anteriores son correctas', 'C', 'Java EE', 'PHP'], correct: 0, why: 'Todas esas opciones pueden aparecer como lenguajes de servidor.' }
+    ];
+
+    const quiz = document.getElementById('quiz');
+    const scoreEl = document.getElementById('score');
+    const totalEl = document.getElementById('total');
+    const finalResult = document.getElementById('finalResult');
+    totalEl.textContent = questions.length;
+
+    function renderQuiz() {
+      quiz.innerHTML = '';
+      questions.forEach((q, i) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.innerHTML = `
+          <h4>${i + 1}. ${q.text}</h4>
+          <div class="options">
+            ${q.options.map((opt, idx) => `
+              <label class="option" id="q${i}-opt${idx}">
+                <input type="radio" name="q${i}" value="${idx}" onchange="checkAnswer(${i}, ${idx})">
+                ${String.fromCharCode(97 + idx)}. ${opt}
+              </label>
+            `).join('')}
+          </div>
+          <div id="result-${i}" class="result"></div>
+        `;
+        quiz.appendChild(div);
+      });
+      updateScore();
+    }
+
+    function checkAnswer(questionIndex, selectedIndex) {
+      const q = questions[questionIndex];
+      const result = document.getElementById(`result-${questionIndex}`);
+
+      for (let i = 0; i < q.options.length; i++) {
+        const label = document.getElementById(`q${questionIndex}-opt${i}`);
+        label.classList.remove('correct-mark', 'wrong-mark');
+      }
+
+      const selectedLabel = document.getElementById(`q${questionIndex}-opt${selectedIndex}`);
+      const correctLabel = document.getElementById(`q${questionIndex}-opt${q.correct}`);
+
+      if (selectedIndex === q.correct) {
+        selectedLabel.classList.add('correct-mark');
+        result.className = 'result ok';
+        result.textContent = `✅ Correcta. ${q.why}`;
+      } else {
+        selectedLabel.classList.add('wrong-mark');
+        correctLabel.classList.add('correct-mark');
+        result.className = 'result bad';
+        result.textContent = `❌ Incorrecta.\nCorrecta: ${String.fromCharCode(97 + q.correct)}. ${q.options[q.correct]}\n¿Por qué? ${q.why}`;
+      }
+
+      updateScore();
+      finalResult.className = 'final-result';
+      finalResult.style.display = 'none';
+      finalResult.textContent = '';
+    }
+
+    function updateScore() {
+      let score = 0;
+      questions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && Number(selected.value) === q.correct) score++;
+      });
+      scoreEl.textContent = score;
+    }
+
+    function showFinalScore() {
+      let answered = 0;
+      let score = 0;
+      questions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) {
+          answered++;
+          if (Number(selected.value) === q.correct) score++;
+        }
+      });
+
+      const pct = Math.round((score / questions.length) * 100);
+      if (score >= Math.ceil(questions.length * 0.7)) {
+        finalResult.className = 'final-result good';
+        finalResult.textContent = `Resultado: ${score}/${questions.length} (${pct}%).\nRespondidas: ${answered}/${questions.length}.\nMuy buen nivel para examen.`;
+      } else {
+        finalResult.className = 'final-result bad';
+        finalResult.textContent = `Resultado: ${score}/${questions.length} (${pct}%).\nRespondidas: ${answered}/${questions.length}.\nTe conviene repasar los bloques que has fallado.`;
+      }
+      finalResult.style.display = 'block';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+      document.querySelectorAll('.result').forEach(r => {
+        r.className = 'result';
+        r.textContent = '';
+      });
+      document.querySelectorAll('.option').forEach(el => {
+        el.classList.remove('correct-mark', 'wrong-mark');
+      });
+      finalResult.className = 'final-result';
+      finalResult.style.display = 'none';
+      finalResult.textContent = '';
+      updateScore();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UF2 Completa · PHP Básico</title>
+  <meta name="description" content="UF2 completa de PHP básico con teoría resumida, ejemplos, chuleta y cuestionario interactivo autocorregible." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg2:#121a31;
+      --panel:rgba(255,255,255,.08);
+      --panel-2:rgba(255,255,255,.12);
+      --border:rgba(255,255,255,.14);
+      --text:#eef2ff;
+      --muted:#b7c0e0;
+      --accent:#78a6ff;
+      --accent2:#6ef3d6;
+      --ok:#22c55e;
+      --bad:#ef4444;
+      --okbg:rgba(34,197,94,.12);
+      --badbg:rgba(239,68,68,.12);
+      --warn:#f59e0b;
+      --warnbg:rgba(245,158,11,.12);
+      --shadow:0 18px 44px rgba(0,0,0,.28);
+      --radius:24px;
+      --radius-sm:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(120,166,255,.18), transparent 30%),
+        radial-gradient(circle at 85% 15%, rgba(110,243,214,.16), transparent 24%),
+        linear-gradient(160deg, var(--bg), var(--bg2));
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    code,kbd{font-family:Consolas,Monaco,"Courier New",monospace}
+    .container{width:min(1180px, calc(100% - 32px)); margin:0 auto}
+
+    .hero{padding:42px 0 26px}
+    .hero-box{
+      position:relative;
+      overflow:hidden;
+      border:1px solid var(--border);
+      background:linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
+      backdrop-filter:blur(12px);
+      box-shadow:var(--shadow);
+      border-radius:32px;
+      padding:34px;
+    }
+    .hero-box::before,.hero-box::after{
+      content:""; position:absolute; border-radius:50%; filter:blur(20px); opacity:.55; pointer-events:none;
+    }
+    .hero-box::before{width:230px;height:230px;background:rgba(120,166,255,.17);right:-60px;top:-60px}
+    .hero-box::after{width:180px;height:180px;background:rgba(110,243,214,.14);left:-45px;bottom:-55px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+      background:rgba(255,255,255,.08);border:1px solid var(--border);color:var(--accent2);
+      font-weight:800;font-size:.92rem;letter-spacing:.02em
+    }
+    h1{margin:18px 0 12px;font-size:clamp(2rem, 4vw, 3.8rem);line-height:1.05}
+    .hero p{margin:0;max-width:860px;color:var(--muted);font-size:1.05rem;line-height:1.6}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:16px;
+      border:1px solid var(--border);font-weight:700;transition:.2s ease;background:rgba(255,255,255,.06)
+    }
+    .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.11)}
+    .btn.primary{background:linear-gradient(135deg, rgba(120,166,255,.22), rgba(110,243,214,.14));border-color:rgba(120,166,255,.35)}
+
+    .layout{display:grid;grid-template-columns:320px 1fr;gap:22px;padding-bottom:46px}
+    @media (max-width:980px){.layout{grid-template-columns:1fr}}
+
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+    }
+
+    .sidebar{padding:18px; position:sticky; top:16px; align-self:start}
+    .sidebar h2{margin:4px 0 14px;font-size:1.05rem}
+    .nav{display:grid;gap:10px}
+    .nav a{
+      padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid transparent;
+      color:var(--muted);font-weight:600
+    }
+    .nav a:hover{color:var(--text);border-color:var(--border);background:rgba(255,255,255,.08)}
+    .nav a span{display:block;font-size:.83rem;color:#8ed7c8;margin-top:4px}
+
+    .content{display:grid;gap:22px}
+    .section{padding:24px}
+    .section h2{margin:0 0 14px;font-size:1.55rem}
+    .section h3{margin:22px 0 10px;font-size:1.08rem;color:#dce8ff}
+    .lead{color:var(--muted);margin-bottom:16px;line-height:1.7}
+
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+    .chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--border);font-weight:700;color:#dbeafe;font-size:.92rem}
+
+    .grid-2{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:16px}
+    .grid-3{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:16px}
+    @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+    .mini-card{
+      background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:18px;padding:18px
+    }
+    .mini-card h4{margin:0 0 10px;font-size:1rem}
+    .mini-card p,.mini-card li{color:var(--muted)}
+
+    ul{margin:10px 0 0 18px;padding:0}
+    li{margin:8px 0;line-height:1.6}
+    .memory-box{
+      margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(120,166,255,.12);
+      border:1px solid rgba(120,166,255,.26)
+    }
+    .memory-box strong{color:#fff}
+
+    .code{
+      margin-top:12px;background:#09101f;border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px;
+      overflow:auto;color:#d7e5ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);font-size:.95rem
+    }
+    .warning{
+      border-left:4px solid var(--warn);background:var(--warnbg);border-radius:0 16px 16px 0;
+      padding:14px 16px;color:#fde7b0;margin-top:12px
+    }
+    table{
+      width:100%;border-collapse:collapse;margin-top:12px;overflow:hidden;border-radius:16px;
+      background:rgba(255,255,255,.04);border:1px solid var(--border)
+    }
+    th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+    th{background:rgba(255,255,255,.06);color:#eaf1ff}
+    td{color:var(--muted)}
+    tr:last-child td{border-bottom:none}
+
+    .score-box{
+      position:sticky;top:12px;z-index:3;background:#0d162d;border:1px solid var(--border);border-radius:18px;padding:16px 18px;
+      box-shadow:var(--shadow);margin-bottom:18px
+    }
+    .score-box strong{font-size:1.06rem}
+    .score-box p{margin:6px 0 0;color:var(--muted);font-size:.94rem}
+
+    .question{
+      border:1px solid var(--border);border-radius:18px;padding:18px;background:rgba(255,255,255,.04);margin-bottom:16px
+    }
+    .question h4{margin:0 0 12px;font-size:1rem;line-height:1.45}
+    .options{display:grid;gap:8px}
+    .option{
+      display:block;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);cursor:pointer;transition:.18s ease;color:#dbe7ff
+    }
+    .option:hover{background:rgba(255,255,255,.08);border-color:rgba(120,166,255,.28)}
+    .option input{margin-right:8px}
+    .option.correct-mark{border-color:rgba(34,197,94,.4);background:var(--okbg)}
+    .option.wrong-mark{border-color:rgba(239,68,68,.4);background:var(--badbg)}
+
+    .result{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;white-space:pre-line;line-height:1.5}
+    .result.ok{display:block;background:var(--okbg);border:1px solid rgba(34,197,94,.35);color:#baf7cf}
+    .result.bad{display:block;background:var(--badbg);border:1px solid rgba(239,68,68,.34);color:#ffd0d0}
+
+    .quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    button{
+      border:none;border-radius:14px;padding:12px 18px;font-size:1rem;font-weight:800;cursor:pointer
+    }
+    .primary-btn{background:linear-gradient(135deg, #4f7fff, #58d6c1); color:white}
+    .secondary-btn{background:#e5e7eb;color:#111827}
+    .final-result{margin-top:16px;display:none;padding:14px 16px;border-radius:16px;white-space:pre-line}
+    .final-result.good{display:block;background:var(--okbg);border:1px solid rgba(34,197,94,.35);color:#baf7cf}
+    .final-result.bad{display:block;background:var(--badbg);border:1px solid rgba(239,68,68,.34);color:#ffd0d0}
+
+    .footer{padding:10px 0 40px;color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-box panel">
+        <div class="eyebrow">UF2 · PHP Básico</div>
+        <h1>Todo en una sola página para estudiar</h1>
+        <p>
+          He unido lo mejor de tus versiones anteriores: resumen visual, teoría completa, ejemplos, chuleta de examen
+          y un cuestionario interactivo con corrección inmediata, respuesta correcta y explicación.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#resumen">Empezar a estudiar</a>
+          <a class="btn" href="#test">Ir al cuestionario</a>
+          <a class="btn" href="index.html">Volver al índice</a>
+        </div>
+        <div class="chips">
+          <span class="chip">PHP embebido</span>
+          <span class="chip">Sintaxis</span>
+          <span class="chip">Cadenas y fechas</span>
+          <span class="chip">if · switch · while · for</span>
+          <span class="chip">Arrays</span>
+          <span class="chip">Funciones</span>
+          <span class="chip">include / require</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar panel">
+      <h2>Mapa rápido</h2>
+      <nav class="nav">
+        <a href="#resumen">Resumen general<span>Lo más importante de la UF2</span></a>
+        <a href="#php-base">1. Introducción a PHP<span>Embebido, sintaxis, variables y tipos</span></a>
+        <a href="#cadenas-fechas">2. Cadenas y fechas<span>Comillas, strings, date y mktime</span></a>
+        <a href="#control">3. Control de flujo<span>if, switch, while, do...while, for</span></a>
+        <a href="#arrays">4. Arrays<span>Indexados, asociativos y funciones</span></a>
+        <a href="#funciones">5. Funciones e includes<span>return, referencia, include, require</span></a>
+        <a href="#memoria">Chuleta final<span>Lo que debes memorizar</span></a>
+        <a href="#test">Test completo<span>Preguntas viejas + nuevas</span></a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <section class="section panel" id="resumen">
+        <h2>Resumen general de la UF2</h2>
+        <p class="lead">
+          Esta unidad presenta PHP como lenguaje de servidor para crear páginas dinámicas, mezclando HTML y código PHP.
+          Después desarrolla la sintaxis básica, tipos de datos, variables y constantes, tratamiento de cadenas y fechas,
+          estructuras de control, arrays, funciones y reutilización de código con <code>include</code> y <code>require</code>.
+        </p>
+        <div class="grid-3">
+          <article class="mini-card">
+            <h4>Bloque 1 · Base de PHP</h4>
+            <ul>
+              <li>Extensión <strong>.php</strong>.</li>
+              <li>Código embebido entre <strong>&lt;?php</strong> y <strong>?&gt;</strong>.</li>
+              <li>Variables con <strong>$</strong>.</li>
+              <li>PHP distingue mayúsculas y minúsculas.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Bloque 2 · Trabajo con datos</h4>
+            <ul>
+              <li>Cadenas con comillas simples y dobles.</li>
+              <li>Funciones como <code>strlen</code>, <code>substr</code>, <code>trim</code>.</li>
+              <li>Fechas con <code>date()</code>, <code>mktime()</code> y <code>date_create()</code>.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Bloque 3 · Control y reutilización</h4>
+            <ul>
+              <li>Condicionales: <code>if</code> y <code>switch</code>.</li>
+              <li>Bucles: <code>while</code>, <code>do...while</code>, <code>for</code>, <code>foreach</code>.</li>
+              <li>Funciones, <code>include</code>, <code>require</code> y versiones <code>_once</code>.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="memory-box"><strong>Idea clave:</strong> UF2 = PHP básico + tratamiento de datos + control de flujo + arrays + funciones + reutilización de archivos.</div>
+      </section>
+
+      <section class="section panel" id="php-base">
+        <h2>1. Introducción a PHP</h2>
+        <p class="lead">
+          Un archivo PHP puede contener HTML, pero si lleva código PHP debe guardarse con extensión <code>.php</code>.
+          El código PHP se escribe entre <code>&lt;?php</code> y <code>?&gt;</code>, lo que se llama código embebido.
+        </p>
+
+        <div class="grid-2">
+          <article class="mini-card">
+            <h4>Reglas básicas de sintaxis</h4>
+            <ul>
+              <li>Comentarios con <code>//</code>, <code>#</code> y <code>/* ... */</code>.</li>
+              <li>Las instrucciones terminan en <code>;</code>.</li>
+              <li>Las variables empiezan por <code>$</code>.</li>
+              <li>No hace falta indicar tipo al declararlas.</li>
+              <li>PHP es <em>case-sensitive</em>.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Tipos simples</h4>
+            <ul>
+              <li><strong>boolean</strong></li>
+              <li><strong>integer</strong></li>
+              <li><strong>float</strong></li>
+              <li><strong>string</strong></li>
+            </ul>
+            <p>Funciones útiles: <code>gettype()</code>, <code>is_bool()</code>, <code>is_float()</code>, <code>is_integer()</code>, <code>is_numeric()</code>, <code>is_string()</code>.</p>
+          </article>
+        </div>
+
+        <h3>Operadores que suelen caer</h3>
+        <table>
+          <tr><th>Tipo</th><th>Ejemplos</th><th>Clave</th></tr>
+          <tr><td>Aritméticos</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>**</code></td><td>La potencia se hace con <code>**</code>.</td></tr>
+          <tr><td>Comparación</td><td><code>==</code>, <code>!=</code>, <code>===</code>, <code>!==</code></td><td><code>===</code> compara valor y tipo.</td></tr>
+          <tr><td>Lógicos</td><td><code>&&</code>, <code>||</code>, <code>!</code></td><td>Muy usados en <code>if</code>.</td></tr>
+          <tr><td>Concatenación</td><td><code>.</code> y <code>.=</code></td><td>Pregunta muy típica de examen.</td></tr>
+        </table>
+
+        <pre class="code"><code>&lt;?php
+$nombre = "Elena";
+$numero = 7;
+
+echo "Hola, $nombre";
+echo "&lt;br/&gt;";
+echo "Número: " . $numero;
+?&gt;</code></pre>
+
+        <h3>Constantes y variables dinámicas</h3>
+        <ul>
+          <li>Las constantes se crean con <code>define()</code> o <code>const</code>.</li>
+          <li>Hay constantes predefinidas como <code>M_PI</code>.</li>
+          <li>Las constantes mágicas se resuelven en ejecución, como <code>__LINE__</code>.</li>
+          <li>PHP permite variables dinámicas con un <code>$</code> extra, por ejemplo <code>$$bienvenida</code>.</li>
+        </ul>
+
+        <div class="warning"><strong>Trampa:</strong> no confundas <code>=</code> (asignación) con <code>==</code> (comparación). “Un igual asigna, dos comparan”.</div>
+      </section>
+
+      <section class="section panel" id="cadenas-fechas">
+        <h2>2. Cadenas y fechas</h2>
+        <div class="grid-2">
+          <article class="mini-card">
+            <h4>Cadenas</h4>
+            <ul>
+              <li>Comillas dobles: sustituyen variables y escapes.</li>
+              <li>Comillas simples: tratan casi todo como literal.</li>
+              <li><code>heredoc</code> se comporta como comillas dobles.</li>
+              <li><code>nowdoc</code> se comporta como comillas simples.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Funciones de strings</h4>
+            <ul>
+              <li><code>strlen()</code> → longitud</li>
+              <li><code>substr()</code> → subcadena</li>
+              <li><code>strpos()</code> / <code>strrpos()</code> → posición</li>
+              <li><code>trim()</code>, <code>ltrim()</code>, <code>rtrim()</code> → quitar espacios</li>
+              <li><code>strtolower()</code> / <code>strtoupper()</code> → cambiar mayúsculas</li>
+              <li><code>str_replace()</code> → reemplazar texto</li>
+            </ul>
+          </article>
+        </div>
+
+        <pre class="code"><code>&lt;?php
+$variable = "contenido";
+echo "El valor es $variable";
+echo 'El valor es $variable';
+?&gt;</code></pre>
+
+        <div class="memory-box"><strong>Memoriza:</strong> con comillas dobles PHP interpreta <code>$variable</code>; con comillas simples no.</div>
+
+        <h3>Fechas</h3>
+        <ul>
+          <li><code>date()</code> formatea una fecha y usa la fecha actual si no le pasas otra.</li>
+          <li><code>mktime()</code> genera una fecha concreta con hora, minuto, segundo, mes, día y año.</li>
+          <li><code>date_create()</code> crea objetos fecha.</li>
+          <li><code>date_diff()</code> calcula diferencias entre fechas.</li>
+        </ul>
+
+        <pre class="code"><code>&lt;?php
+echo "Fecha actual: " . date("d-m-Y");
+$fecha = mktime(10, 15, 35, 10, 5, 2019);
+echo "&lt;br/&gt;" . date("d-m-Y H:i:s", $fecha);
+?&gt;</code></pre>
+
+        <div class="warning"><strong>Trampa:</strong> <code>date("H")</code> es hora en 24h con ceros. <code>date("G")</code> es 24h sin ceros.</div>
+      </section>
+
+      <section class="section panel" id="control">
+        <h2>3. Estructuras de control</h2>
+        <div class="grid-2">
+          <article class="mini-card">
+            <h4>Condicionales</h4>
+            <ul>
+              <li><code>if</code></li>
+              <li><code>if...else</code></li>
+              <li><code>if...elseif...else</code></li>
+              <li>Operador ternario <code>?</code></li>
+              <li><code>switch</code> para muchos casos</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Bucles</h4>
+            <ul>
+              <li><code>while</code> → evalúa antes</li>
+              <li><code>do...while</code> → ejecuta al menos una vez</li>
+              <li><code>for</code> → ideal para contadores</li>
+              <li><code>foreach</code> → ideal para arrays</li>
+              <li><code>break</code>, <code>continue</code>, <code>exit</code></li>
+            </ul>
+          </article>
+        </div>
+
+        <pre class="code"><code>&lt;?php
+$numero = 111;
+if($numero % 2 == 0){
+  $mensaje = "es par";
+}else{
+  $mensaje = "es impar";
+}
+echo "El número $numero $mensaje";
+?&gt;</code></pre>
+
+        <div class="memory-box"><strong>Memoriza:</strong> <code>while</code> puede no ejecutarse nunca. <code>do...while</code> se ejecuta al menos una vez.</div>
+
+        <pre class="code"><code>&lt;?php
+for($i = 1; $i &lt;= 10; $i++){
+  echo $i . "&lt;br/&gt;";
+}
+?&gt;</code></pre>
+
+        <div class="warning"><strong>Pregunta clásica:</strong> si la condición de un <code>for</code> es falsa desde el principio, el bucle no entra ninguna vez.</div>
+      </section>
+
+      <section class="section panel" id="arrays">
+        <h2>4. Arrays</h2>
+        <p class="lead">En PHP los arrays son flexibles: pueden crecer dinámicamente, mezclar tipos y funcionar como pares clave-valor.</p>
+
+        <div class="grid-3">
+          <article class="mini-card">
+            <h4>Array normal</h4>
+            <ul>
+              <li><code>$a = [10,5,8];</code></li>
+              <li>Índices por defecto: 0, 1, 2...</li>
+              <li>Se amplía con <code>$a[] = 50;</code></li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Array asociativo</h4>
+            <ul>
+              <li>Las claves pueden ser texto.</li>
+              <li>Ejemplo: <code>$telefonos["Juan"] = "66611223";</code></li>
+              <li>Se recorre muy bien con <code>foreach</code>.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Array multidimensional</h4>
+            <ul>
+              <li>Un array puede contener otros arrays.</li>
+              <li>Sirve para matrices o estructuras más complejas.</li>
+            </ul>
+          </article>
+        </div>
+
+        <table>
+          <tr><th>Función</th><th>Uso</th></tr>
+          <tr><td><code>count()</code></td><td>Cuenta elementos.</td></tr>
+          <tr><td><code>end()</code></td><td>Devuelve el último elemento.</td></tr>
+          <tr><td><code>array_key_exists()</code></td><td>Comprueba si existe una clave.</td></tr>
+          <tr><td><code>array_search()</code></td><td>Busca un valor.</td></tr>
+          <tr><td><code>sort()</code>, <code>asort()</code>, <code>ksort()</code>, <code>krsort()</code></td><td>Ordenación.</td></tr>
+          <tr><td><code>explode()</code></td><td>Pasa de string a array.</td></tr>
+          <tr><td><code>implode()</code></td><td>Pasa de array a string.</td></tr>
+        </table>
+
+        <pre class="code"><code>&lt;?php
+$telefonos = ["Juan" => "66611223", "Maria" => "65432101"];
+foreach($telefonos as $clave => $valor){
+  echo "$clave: $valor&lt;br/&gt;";
+}
+?&gt;</code></pre>
+
+        <div class="warning"><strong>Trampa:</strong> <code>strlen()</code> es para cadenas. <code>count()</code> es para arrays.</div>
+      </section>
+
+      <section class="section panel" id="funciones">
+        <h2>5. Funciones, include y require</h2>
+        <div class="grid-2">
+          <article class="mini-card">
+            <h4>Funciones</h4>
+            <ul>
+              <li>Se declaran con <code>function</code>.</li>
+              <li>Pueden recibir parámetros.</li>
+              <li>Pueden devolver un valor con <code>return</code>.</li>
+              <li>Pueden tener valores por defecto.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Ámbito y reutilización</h4>
+            <ul>
+              <li>Las variables dentro de una función son locales.</li>
+              <li>Para modificar una externa: referencia <code>&amp;</code> o <code>global</code>.</li>
+              <li><code>include</code> y <code>require</code> reutilizan archivos.</li>
+            </ul>
+          </article>
+        </div>
+
+        <pre class="code"><code>&lt;?php
+function bienvenida($idioma){
+  if($idioma == "es") return "Hola, mundo";
+  elseif($idioma == "en") return "Hello, world";
+  else return "Idioma no reconocido";
+}
+echo bienvenida("es");
+?&gt;</code></pre>
+
+        <pre class="code"><code>&lt;?php
+function sumarUno(&$numero){
+  $numero++;
+}
+?&gt;</code></pre>
+
+        <table>
+          <tr><th>Instrucción</th><th>Qué hace</th></tr>
+          <tr><td><code>include</code></td><td>Incluye un archivo. Si falla, puede seguir el script.</td></tr>
+          <tr><td><code>require</code></td><td>Incluye un archivo. Si falla, detiene el programa.</td></tr>
+          <tr><td><code>include_once</code></td><td>Incluye solo una vez.</td></tr>
+          <tr><td><code>require_once</code></td><td>Incluye solo una vez y con error fatal si falla.</td></tr>
+        </table>
+
+        <div class="memory-box"><strong>Memoriza:</strong> si el fichero existe, <code>include</code> y <code>require</code> hacen lo mismo. La diferencia aparece cuando falta.</div>
+      </section>
+
+      <section class="section panel" id="memoria">
+        <h2>Chuleta final de examen</h2>
+        <div class="grid-3">
+          <article class="mini-card">
+            <h4>PHP básico</h4>
+            <ul>
+              <li>PHP = servidor</li>
+              <li><code>&lt;?php ... ?&gt;</code></li>
+              <li><code>echo</code> muestra</li>
+              <li><code>.</code> concatena</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Control</h4>
+            <ul>
+              <li><code>if</code> decide</li>
+              <li><code>switch</code> varios casos</li>
+              <li><code>break</code> corta</li>
+              <li><code>for</code> con contador</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h4>Strings y arrays</h4>
+            <ul>
+              <li><code>strlen()</code> = longitud</li>
+              <li><code>explode()</code> separa</li>
+              <li><code>implode()</code> junta</li>
+              <li><code>end()</code> = último</li>
+            </ul>
+          </article>
+        </div>
+        <div class="memory-box"><strong>Resumen ultra rápido:</strong> PHP genera HTML desde el servidor; usa variables con <code>$</code>, estructuras de control, arrays, funciones y archivos reutilizables con <code>include</code> y <code>require</code>.</div>
+      </section>
+
+      <section class="section panel" id="test">
+        <h2>Test autocorregible completo</h2>
+        <div class="score-box">
+          <strong>Aciertos: <span id="score">0</span> / <span id="total">0</span></strong>
+          <p>Marca una respuesta y verás al momento si está bien. Si fallas, aparece la correcta y la explicación.</p>
+        </div>
+
+        <div id="quiz"></div>
+
+        <div class="quiz-actions">
+          <button class="primary-btn" onclick="showFinalScore()">Ver resultado final</button>
+          <button class="secondary-btn" onclick="resetQuiz()">Reiniciar test</button>
+        </div>
+
+        <div id="finalResult" class="final-result"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">UF2 completa · resumen + teoría + práctica interactiva</footer>
+
+  <script>
+    const questions = [
+      {text:"¿Dónde se ejecuta PHP?",options:["En el navegador del cliente","En el servidor","En la base de datos","En GitHub Pages"],correct:1,why:"PHP es un lenguaje del lado del servidor. El navegador recibe el resultado ya generado."},
+      {text:"¿Qué símbolo identifica una variable en PHP?",options:["#","$","%","&"],correct:1,why:"Las variables en PHP siempre empiezan por $."},
+      {text:"¿Qué instrucción se usa para mostrar texto en pantalla?",options:["printscreen","console.log","echo","write"],correct:2,why:"echo es una forma habitual de enviar contenido al navegador."},
+      {text:"¿Qué ocurre con las comillas dobles en PHP?",options:["No permiten texto","Interpretan variables dentro de la cadena","Solo sirven para números","Se usan solo en arrays"],correct:1,why:"Con comillas dobles PHP interpreta variables y algunos caracteres especiales."},
+      {text:"¿Qué función sirve para mostrar la fecha actual?",options:["timeNow()","showDate()","date()","today()"],correct:2,why:"date() formatea y muestra fechas en PHP."},
+      {text:"¿Qué estructura se usa para tomar decisiones?",options:["if","for","foreach","include"],correct:0,why:"if evalúa una condición y decide qué bloque ejecutar."},
+      {text:"¿Qué estructura es más adecuada para recorrer un array?",options:["switch","foreach","require","define"],correct:1,why:"foreach está pensada para recorrer arrays cómodamente."},
+      {text:"¿Qué guarda un array?",options:["Un solo valor obligatorio","Solo números enteros","Varios valores en una misma variable","Solo funciones"],correct:2,why:"Un array almacena varios valores agrupados."},
+      {text:"¿Para qué sirve una función?",options:["Para decorar una web","Para repetir código de forma organizada y reutilizable","Para instalar PHP","Para crear una base de datos"],correct:1,why:"Las funciones organizan y reutilizan código."},
+      {text:"¿Qué hace include?",options:["Inserta el contenido de otro archivo","Crea una variable global","Abre una base de datos","Convierte PHP en HTML manualmente"],correct:0,why:"include sirve para reutilizar archivos como cabeceras o menús."},
+      {text:"¿Cuál es la diferencia habitual entre include y require?",options:["No hay ninguna","require suele ser más estricto si falta el archivo","include solo funciona con CSS","require solo funciona con JavaScript"],correct:1,why:"Si falta el archivo, require suele provocar un error fatal; include suele lanzar aviso."},
+      {text:"¿Qué palabra se usa para devolver un valor desde una función?",options:["break","echo","return","exit"],correct:2,why:"return devuelve un valor calculado desde una función."},
+      {text:"¿Cuántas veces se ejecutaría el bucle for($i=10;$i<=0;$i--)?",options:["10","Ninguna","Infinita","9"],correct:1,why:"La condición $i <= 0 ya es falsa cuando $i vale 10. Si no cumple al empezar, no entra."},
+      {text:"¿Cuál de estos valores sería adecuado para una variable de tipo integer?",options:["5","true","3.00","\"4\""],correct:0,why:"Un integer es un número entero sin comillas y sin decimales."},
+      {text:"Dada una variable $cadena con el contenido «Segundo curso», ¿cuál sería el resultado esperado en examen de strrpos($cadena, “o”)?",options:["12","0","6","7"],correct:3,why:"En el cuestionario que estabas practicando daban como correcta la opción 7. Ojo: en PHP real, contando toda la cadena y el espacio, la última 'o' estaría en la posición 12."},
+      {text:"¿Qué función se utiliza para redireccionar a un usuario a otra página en PHP?",options:["redirect()","header()","location()","forward()"],correct:1,why:"La redirección en PHP se hace con header(\"Location: ...\")."},
+      {text:"¿Cuál de las siguientes funciones se utiliza para obtener el último elemento de un array en PHP?",options:["array_last()","last()","end()","array_end()"],correct:2,why:"end() devuelve el último elemento del array."},
+      {text:"¿Qué función se utiliza para obtener la longitud de una cadena en PHP?",options:["strlength()","strlen()","count()","length()"],correct:1,why:"strlen() devuelve el número de caracteres de un string. count() es para arrays."},
+      {text:"¿Qué palabra reservada se usa en una estructura switch para evitar que la ejecución pase de un caso al siguiente?",options:["default","break","case","else"],correct:1,why:"break corta la ejecución del switch. Sin break, seguirá en los siguientes casos."},
+      {text:"¿Qué función permite ordenar un array asociativo por su clave, de mayor a menor?",options:["sort","ksort","asort","krsort"],correct:3,why:"krsort() ordena por la clave en orden descendente."},
+      {text:"¿Qué símbolo se utiliza para concatenar cadenas en PHP?",options:[".","&",",","+"],correct:0,why:"En PHP las cadenas se concatenan con el punto (.)."},
+      {text:"El signo para asignar un valor a una variable es:",options:["=","!=","==","=>"],correct:0,why:"Un igual asigna; dos iguales comparan."},
+      {text:"¿Qué símbolo se usa con la función date para obtener las horas en formato 24h con 2 dígitos y ceros a la izquierda?",options:["\"h\"","\"G\"","\"H\"","\"g\""],correct:2,why:"H devuelve la hora en formato 24h con ceros a la izquierda: 00–23."},
+      {text:"¿Qué diferencia hay entre include y require si el fichero referenciado existe?",options:["include da error, mientras que require no.","include carga el archivo cada vez mientras que require solo una.","Ninguna.","require da error, mientras que include no."],correct:2,why:"Si el fichero existe, include y require hacen lo mismo. La diferencia aparece si falta."},
+      {text:"¿Cuál es el resultado de la siguiente operación en PHP: $a = 5 + \"10 manzanas\";?",options:["Error","510","5","15"],correct:3,why:"PHP toma la parte numérica inicial del string: \"10 manzanas\" se interpreta como 10."},
+      {text:"¿Qué símbolo se utiliza para pasar una variable por referencia a una función?",options:["&","¡","*","+"],correct:0,why:"El símbolo & permite pasar la variable por referencia y modificar la original."},
+      {text:"¿Cuál de las siguientes instrucciones convertiría la cadena $cadena=\"01/01/2022\" en un array de tres posiciones?",options:["explode(\"/\", $cadena)","explode(\"$cadena\", \"/\")","implode(\"$cadena\", \"/\")","implode(\"/\", $cadena)"],correct:0,why:"explode(separador, cadena) divide un string y devuelve un array. implode hace lo contrario."}
+    ];
+
+    const quiz = document.getElementById('quiz');
+    const scoreEl = document.getElementById('score');
+    const totalEl = document.getElementById('total');
+    const finalResult = document.getElementById('finalResult');
+    totalEl.textContent = questions.length;
+
+    function renderQuiz(){
+      quiz.innerHTML = '';
+      questions.forEach((q, i) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.innerHTML = `
+          <h4>${i + 1}. ${q.text}</h4>
+          <div class="options">
+            ${q.options.map((opt, idx) => `
+              <label class="option" id="q${i}-opt${idx}">
+                <input type="radio" name="q${i}" value="${idx}" onchange="checkAnswer(${i}, ${idx})">
+                ${String.fromCharCode(97 + idx)}. ${opt}
+              </label>
+            `).join('')}
+          </div>
+          <div id="result-${i}" class="result"></div>
+        `;
+        quiz.appendChild(div);
+      });
+      updateScore();
+    }
+
+    function checkAnswer(questionIndex, selectedIndex){
+      const q = questions[questionIndex];
+      const result = document.getElementById(`result-${questionIndex}`);
+
+      for(let i = 0; i < q.options.length; i++){
+        const label = document.getElementById(`q${questionIndex}-opt${i}`);
+        label.classList.remove('correct-mark', 'wrong-mark');
+      }
+
+      const selectedLabel = document.getElementById(`q${questionIndex}-opt${selectedIndex}`);
+      const correctLabel = document.getElementById(`q${questionIndex}-opt${q.correct}`);
+
+      if(selectedIndex === q.correct){
+        selectedLabel.classList.add('correct-mark');
+        result.className = 'result ok';
+        result.textContent = `✅ Correcta. ${q.why}`;
+      }else{
+        selectedLabel.classList.add('wrong-mark');
+        correctLabel.classList.add('correct-mark');
+        result.className = 'result bad';
+        result.textContent = `❌ Incorrecta.\nCorrecta: ${String.fromCharCode(97 + q.correct)}. ${q.options[q.correct]}\n¿Por qué? ${q.why}`;
+      }
+
+      updateScore();
+      finalResult.className = 'final-result';
+      finalResult.style.display = 'none';
+      finalResult.textContent = '';
+    }
+
+    function updateScore(){
+      let score = 0;
+      questions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if(selected && Number(selected.value) === q.correct) score++;
+      });
+      scoreEl.textContent = score;
+    }
+
+    function showFinalScore(){
+      let answered = 0;
+      let score = 0;
+      questions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if(selected){
+          answered++;
+          if(Number(selected.value) === q.correct) score++;
+        }
+      });
+
+      const pct = Math.round((score / questions.length) * 100);
+      if(score >= Math.ceil(questions.length * 0.7)){
+        finalResult.className = 'final-result good';
+        finalResult.textContent = `Resultado: ${score}/${questions.length} (${pct}%).\nRespondidas: ${answered}/${questions.length}.\nMuy buen nivel para examen.`;
+      }else{
+        finalResult.className = 'final-result bad';
+        finalResult.textContent = `Resultado: ${score}/${questions.length} (${pct}%).\nRespondidas: ${answered}/${questions.length}.\nTe conviene repasar los bloques que has fallado.`;
+      }
+      finalResult.style.display = 'block';
+      window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+    }
+
+    function resetQuiz(){
+      document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+      document.querySelectorAll('.result').forEach(r => {
+        r.className = 'result';
+        r.textContent = '';
+      });
+      document.querySelectorAll('.option').forEach(el => {
+        el.classList.remove('correct-mark', 'wrong-mark');
+      });
+      finalResult.className = 'final-result';
+      finalResult.style.display = 'none';
+      finalResult.textContent = '';
+      updateScore();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
