@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoja API PHP - Estudio y práctica</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --panel:#121a31;
+    --card:rgba(255,255,255,0.06);
+    --border:rgba(255,255,255,0.15);
+    --text:#eef2ff;
+    --muted:#b7c0e0;
+    --accent:#78a6ff;
+    --accent2:#6ef3d6;
+    --ok:#22c55e;
+    --bad:#ef4444;
+    --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(160deg,var(--bg),var(--panel));
+    color:var(--text);
+    padding:16px;
+    line-height:1.5;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+  h1,h2,h3{margin-top:0}
+  h1{color:var(--accent)}
+  h2{color:var(--accent2);margin-bottom:10px}
+  .hero,.section,.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:16px;
+  }
+  .nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  button,.btn{
+    border:none;
+    background:var(--accent);
+    color:#07101f;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .btn.secondary{background:#233459;color:var(--text);border:1px solid var(--border)}
+  .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(120,166,255,0.15);margin:4px 6px 0 0;color:#dbe6ff;font-size:.9rem}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+  th,td{border:1px solid var(--border);padding:8px;vertical-align:top}
+  th{background:rgba(255,255,255,0.05)}
+  code{background:#020617;padding:3px 6px;border-radius:5px}
+  pre{background:#020617;padding:12px;border-radius:10px;overflow:auto;white-space:pre-wrap}
+  .muted{color:var(--muted)}
+  .hidden{display:none}
+  .q{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+  .q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  label.option{display:block;padding:8px;border:1px solid var(--border);border-radius:10px;margin:8px 0;cursor:pointer}
+  label.option:hover{background:rgba(255,255,255,.04)}
+  textarea,input[type=text]{width:100%;background:#08111f;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;margin:8px 0 10px}
+  textarea{min-height:90px;resize:vertical}
+  .result{margin-top:8px;font-weight:700}
+  .ok{color:var(--ok)}
+  .bad{color:var(--bad)}
+  details{margin-top:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  summary{padding:10px;cursor:pointer;font-weight:700;background:rgba(255,255,255,0.04)}
+  details > div{padding:12px}
+  .score{font-size:1.1rem;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>📘 Hoja API PHP · Estudio y práctica</h1>
+    <p>Resumen para móvil con teoría, test autocorregible, ejercicios de autocompletar y preguntas de detectar errores. Basado en tu hoja de estudio de API PHP. fileciteturn0file0</p>
+    <div>
+      <span class="pill">Variables</span>
+      <span class="pill">Arrays</span>
+      <span class="pill">Strings</span>
+      <span class="pill">Fechas</span>
+      <span class="pill">Superglobales</span>
+      <span class="pill">PDO</span>
+      <span class="pill">Cookies</span>
+      <span class="pill">Sesiones</span>
+      <span class="pill">Seguridad</span>
+    </div>
+    <div class="nav">
+      <button onclick="showSection('teoria')">📚 Teoría</button>
+      <button onclick="showSection('test')">🧪 Test 15</button>
+      <button onclick="showSection('auto')">✍️ Autocompletar 15</button>
+      <button onclick="showSection('errores')">🔎 Buscar errores 15</button>
+    </div>
+  </section>
+
+  <section id="teoria" class="section">
+    <h2>1. Variables y depuración</h2>
+    <table>
+      <tr><th>Función</th><th>Uso</th><th>Clave de examen</th></tr>
+      <tr><td><code>isset()</code></td><td>Comprueba si existe y no es null</td><td>Con <code>0</code> o <code>''</code> da true</td></tr>
+      <tr><td><code>is_null()</code></td><td>Comprueba si vale null</td><td>Solo true si es null</td></tr>
+      <tr><td><code>empty()</code></td><td>Comprueba si está vacía</td><td><code>''</code>, <code>0</code>, <code>'0'</code>, <code>false</code>, <code>null</code>, <code>[]</code> → true</td></tr>
+      <tr><td><code>var_dump()</code></td><td>Tipo y valor</td><td>Muy útil para depurar</td></tr>
+      <tr><td><code>print_r()</code></td><td>Muestra arrays y objetos</td><td>Con <code>true</code> devuelve texto</td></tr>
+    </table>
+
+    <h2>2. Arrays</h2>
+    <table>
+      <tr><th>Función</th><th>Uso</th><th>Clave</th></tr>
+      <tr><td><code>unset()</code></td><td>Elimina variable o posición</td><td>En arrays numéricos deja huecos</td></tr>
+      <tr><td><code>array_values()</code></td><td>Reindexa desde 0</td><td>Útil tras <code>unset()</code></td></tr>
+      <tr><td><code>array_diff()</code></td><td>Diferencia por valores</td><td>No compara claves</td></tr>
+      <tr><td><code>array_fill()</code></td><td>Rellena con el mismo valor</td><td>Índice inicial, cantidad, valor</td></tr>
+      <tr><td><code>array_key_exists()</code></td><td>Comprueba clave</td><td>Mejor para asociativos</td></tr>
+      <tr><td><code>array_search()</code></td><td>Busca valor y devuelve clave</td><td>Si falla devuelve false; usar <code>===</code></td></tr>
+      <tr><td><code>count()</code></td><td>Cuenta elementos</td><td>Muy usada en bucles</td></tr>
+      <tr><td><code>array_slice()</code></td><td>Extrae parte sin modificar original</td><td>No confundir con <code>array_splice()</code></td></tr>
+    </table>
+    <p><strong>Ordenación:</strong> <code>sort()</code>, <code>rsort()</code>, <code>asort()</code>, <code>arsort()</code>, <code>ksort()</code>, <code>krsort()</code>.</p>
+
+    <h2>3. Strings</h2>
+    <table>
+      <tr><th>Función</th><th>Uso</th><th>Clave</th></tr>
+      <tr><td><code>strlen()</code></td><td>Longitud</td><td>Para UTF-8 puede interesar <code>mb_strlen()</code></td></tr>
+      <tr><td><code>substr()</code></td><td>Extrae texto</td><td>Inicio y longitud</td></tr>
+      <tr><td><code>substr_replace()</code></td><td>Sustituye por posición</td><td>No busca texto</td></tr>
+      <tr><td><code>str_replace()</code></td><td>Reemplaza texto</td><td>No trabaja por posición</td></tr>
+      <tr><td><code>strpos()</code></td><td>Primera posición</td><td>Si está al inicio devuelve 0 → usar <code>!== false</code></td></tr>
+      <tr><td><code>strrpos()</code></td><td>Última posición</td><td>No comparar con <code>== false</code></td></tr>
+      <tr><td><code>trim()</code></td><td>Quita espacios ambos lados</td><td><code>ltrim()</code> izquierda, <code>rtrim()</code> derecha</td></tr>
+      <tr><td><code>strtolower()</code></td><td>Minúsculas</td><td>Con tildes puede interesar <code>mb_strtolower()</code></td></tr>
+      <tr><td><code>strtoupper()</code></td><td>Mayúsculas</td><td>Con tildes puede interesar <code>mb_strtoupper()</code></td></tr>
+      <tr><td><code>strstr()</code></td><td>Desde primera coincidencia</td><td>Útil con correos</td></tr>
+      <tr><td><code>strrchr()</code></td><td>Desde última aparición</td><td>Muy usada para extensiones</td></tr>
+    </table>
+
+    <h2>4. Fechas</h2>
+    <p><code>date('d/m/Y H:i:s')</code> → día/mes/año hora:minutos:segundos</p>
+    <p class="muted">Los nombres de días y meses con <code>D</code>, <code>l</code>, <code>M</code> y <code>F</code> salen en inglés.</p>
+
+    <h2>5. Superglobales</h2>
+    <table>
+      <tr><th>Variable</th><th>Uso</th><th>Clave</th></tr>
+      <tr><td><code>$_GET</code></td><td>Datos por URL</td><td>Visibles en la barra</td></tr>
+      <tr><td><code>$_POST</code></td><td>Datos de formulario</td><td>Más adecuada para formularios</td></tr>
+      <tr><td><code>$_SERVER</code></td><td>Info del servidor y petición</td><td>Útil para método GET/POST</td></tr>
+      <tr><td><code>$_COOKIE</code></td><td>Lee cookies</td><td>Para crear usa <code>setcookie()</code></td></tr>
+      <tr><td><code>$_SESSION</code></td><td>Datos persistentes del usuario</td><td>Necesita <code>session_start()</code></td></tr>
+    </table>
+
+    <h2>6. PDO</h2>
+    <pre>$host = 'localhost';
+$dbname = 'instituto';
+$user = 'root';
+$pass = '';
+
+$pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $pass);
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+$sql = "SELECT * FROM alumnos WHERE id = :id";
+$stmt = $pdo->prepare($sql);
+$stmt->execute(['id' => $id]);
+$alumno = $stmt->fetch(PDO::FETCH_ASSOC);</pre>
+
+    <h2>7. Cookies y sesiones</h2>
+    <p><code>setcookie()</code> crea o actualiza. <code>$_COOKIE</code> solo lee. <code>session_start()</code> inicia sesión. <code>$_SESSION</code> guarda datos en servidor.</p>
+
+    <h2>8. Seguridad</h2>
+    <ul>
+      <li><code>prepare()</code> + <code>execute()</code> → evita SQL Injection.</li>
+      <li><code>htmlspecialchars()</code> → evita XSS al mostrar datos.</li>
+      <li><code>filter_var()</code> → valida email o URL.</li>
+      <li><code>password_hash()</code> → hash seguro.</li>
+      <li><code>password_verify()</code> → comprueba contraseña.</li>
+      <li>CSRF token y cookies seguras en formularios y login.</li>
+    </ul>
+  </section>
+
+  <section id="test" class="section hidden">
+    <h2>🧪 Test de 15 preguntas</h2>
+    <p class="muted">Pulsa en corregir en cada pregunta. Te dirá si está bien y te mostrará la correcta.</p>
+
+    <div class="q"><h3>1. ¿Qué función comprueba si una variable existe y no es null?</h3>
+      <label class="option"><input type="radio" name="t1" value="A"> empty()</label>
+      <label class="option"><input type="radio" name="t1" value="B"> isset()</label>
+      <label class="option"><input type="radio" name="t1" value="C"> is_null()</label>
+      <button onclick="gradeMC('t1','B','La correcta es isset().')">Corregir</button><div id="t1_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>2. ¿Qué función devuelve true para '', 0, '0', false, null y []?</h3>
+      <label class="option"><input type="radio" name="t2" value="A"> empty()</label>
+      <label class="option"><input type="radio" name="t2" value="B"> isset()</label>
+      <label class="option"><input type="radio" name="t2" value="C"> print_r()</label>
+      <button onclick="gradeMC('t2','A','La correcta es empty().')">Corregir</button><div id="t2_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>3. Después de usar unset() en un array numérico, ¿qué función ayuda a reindexar desde 0?</h3>
+      <label class="option"><input type="radio" name="t3" value="A"> array_search()</label>
+      <label class="option"><input type="radio" name="t3" value="B"> array_values()</label>
+      <label class="option"><input type="radio" name="t3" value="C"> array_slice()</label>
+      <button onclick="gradeMC('t3','B','La correcta es array_values().')">Corregir</button><div id="t3_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>4. ¿Qué función busca un valor y devuelve su clave?</h3>
+      <label class="option"><input type="radio" name="t4" value="A"> array_search()</label>
+      <label class="option"><input type="radio" name="t4" value="B"> array_key_exists()</label>
+      <label class="option"><input type="radio" name="t4" value="C"> array_fill()</label>
+      <button onclick="gradeMC('t4','A','La correcta es array_search().')">Corregir</button><div id="t4_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>5. ¿Qué ordenación mantiene claves y ordena por valor ascendente?</h3>
+      <label class="option"><input type="radio" name="t5" value="A"> sort()</label>
+      <label class="option"><input type="radio" name="t5" value="B"> asort()</label>
+      <label class="option"><input type="radio" name="t5" value="C"> ksort()</label>
+      <button onclick="gradeMC('t5','B','La correcta es asort().')">Corregir</button><div id="t5_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>6. ¿Qué función devuelve la primera posición de una subcadena?</h3>
+      <label class="option"><input type="radio" name="t6" value="A"> strstr()</label>
+      <label class="option"><input type="radio" name="t6" value="B"> strpos()</label>
+      <label class="option"><input type="radio" name="t6" value="C"> strrchr()</label>
+      <button onclick="gradeMC('t6','B','La correcta es strpos().')">Corregir</button><div id="t6_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>7. ¿Qué función quita espacios al inicio y al final?</h3>
+      <label class="option"><input type="radio" name="t7" value="A"> trim()</label>
+      <label class="option"><input type="radio" name="t7" value="B"> substr()</label>
+      <label class="option"><input type="radio" name="t7" value="C"> strlen()</label>
+      <button onclick="gradeMC('t7','A','La correcta es trim().')">Corregir</button><div id="t7_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>8. En date(), ¿qué código suele representar el año completo?</h3>
+      <label class="option"><input type="radio" name="t8" value="A"> y</label>
+      <label class="option"><input type="radio" name="t8" value="B"> Y</label>
+      <label class="option"><input type="radio" name="t8" value="C"> m</label>
+      <button onclick="gradeMC('t8','B','La correcta es Y.')">Corregir</button><div id="t8_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>9. ¿Qué superglobal recoge datos enviados por URL?</h3>
+      <label class="option"><input type="radio" name="t9" value="A"> $_POST</label>
+      <label class="option"><input type="radio" name="t9" value="B"> $_GET</label>
+      <label class="option"><input type="radio" name="t9" value="C"> $_SESSION</label>
+      <button onclick="gradeMC('t9','B','La correcta es $_GET.')">Corregir</button><div id="t9_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>10. ¿Qué interfaz se recomienda en DAW para trabajar con bases de datos por portabilidad y consultas preparadas?</h3>
+      <label class="option"><input type="radio" name="t10" value="A"> PDO</label>
+      <label class="option"><input type="radio" name="t10" value="B"> echo</label>
+      <label class="option"><input type="radio" name="t10" value="C"> trim</label>
+      <button onclick="gradeMC('t10','A','La correcta es PDO.')">Corregir</button><div id="t10_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>11. ¿Qué método prepara una consulta con parámetros?</h3>
+      <label class="option"><input type="radio" name="t11" value="A"> query()</label>
+      <label class="option"><input type="radio" name="t11" value="B"> prepare()</label>
+      <label class="option"><input type="radio" name="t11" value="C"> fetch()</label>
+      <button onclick="gradeMC('t11','B','La correcta es prepare().')">Corregir</button><div id="t11_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>12. ¿Qué función crea o actualiza una cookie?</h3>
+      <label class="option"><input type="radio" name="t12" value="A"> setcookie()</label>
+      <label class="option"><input type="radio" name="t12" value="B"> $_COOKIE</label>
+      <label class="option"><input type="radio" name="t12" value="C"> session_start()</label>
+      <button onclick="gradeMC('t12','A','La correcta es setcookie().')">Corregir</button><div id="t12_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>13. ¿Qué función escapa HTML al mostrar datos del usuario?</h3>
+      <label class="option"><input type="radio" name="t13" value="A"> filter_var()</label>
+      <label class="option"><input type="radio" name="t13" value="B"> htmlspecialchars()</label>
+      <label class="option"><input type="radio" name="t13" value="C"> password_hash()</label>
+      <button onclick="gradeMC('t13','B','La correcta es htmlspecialchars().')">Corregir</button><div id="t13_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>14. ¿Qué función genera un hash seguro de contraseña?</h3>
+      <label class="option"><input type="radio" name="t14" value="A"> password_verify()</label>
+      <label class="option"><input type="radio" name="t14" value="B"> htmlspecialchars()</label>
+      <label class="option"><input type="radio" name="t14" value="C"> password_hash()</label>
+      <button onclick="gradeMC('t14','C','La correcta es password_hash().')">Corregir</button><div id="t14_r" class="result"></div>
+    </div>
+
+    <div class="q"><h3>15. ¿Qué comparación correcta debes usar cuando strpos() puede devolver 0?</h3>
+      <label class="option"><input type="radio" name="t15" value="A"> == false</label>
+      <label class="option"><input type="radio" name="t15" value="B"> !== false</label>
+      <label class="option"><input type="radio" name="t15" value="C"> &lt; false</label>
+      <button onclick="gradeMC('t15','B','La correcta es !== false.')">Corregir</button><div id="t15_r" class="result"></div>
+    </div>
+
+    <button onclick="showTestScore()">Ver resultado global</button>
+    <div id="testScore" class="score"></div>
+  </section>
+
+  <section id="auto" class="section hidden">
+    <h2>✍️ 15 preguntas de autocompletar</h2>
+    <p class="muted">Escribe tu respuesta. Luego abre la solución.</p>
+
+    <div class="q"><h3>1. La función que comprueba si una variable existe y no es null es:</h3><input type="text" placeholder="Escribe la función"><details><summary>Ver solución</summary><div><code>isset()</code></div></details></div>
+    <div class="q"><h3>2. La función que comprueba si una variable está vacía es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>empty()</code></div></details></div>
+    <div class="q"><h3>3. Tras usar unset() en un array numérico, la función que reindexa es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>array_values()</code></div></details></div>
+    <div class="q"><h3>4. La función que busca un valor y devuelve su clave es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>array_search()</code></div></details></div>
+    <div class="q"><h3>5. La ordenación por valor ascendente manteniendo claves es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>asort()</code></div></details></div>
+    <div class="q"><h3>6. La función que devuelve la primera posición de una subcadena es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>strpos()</code></div></details></div>
+    <div class="q"><h3>7. La función que quita espacios al inicio y al final es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>trim()</code></div></details></div>
+    <div class="q"><h3>8. El código de date() para el año completo es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>Y</code></div></details></div>
+    <div class="q"><h3>9. La superglobal para datos enviados por URL es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>$_GET</code></div></details></div>
+    <div class="q"><h3>10. La interfaz recomendada para BD por portabilidad es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>PDO</code></div></details></div>
+    <div class="q"><h3>11. El método de PDO que prepara consultas con parámetros es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>prepare()</code></div></details></div>
+    <div class="q"><h3>12. El método de PDO que ejecuta una consulta preparada es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>execute()</code></div></details></div>
+    <div class="q"><h3>13. La función que crea o actualiza una cookie es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>setcookie()</code></div></details></div>
+    <div class="q"><h3>14. La función que genera hash seguro de contraseña es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>password_hash()</code></div></details></div>
+    <div class="q"><h3>15. La función que comprueba una contraseña frente a su hash es:</h3><input type="text"><details><summary>Ver solución</summary><div><code>password_verify()</code></div></details></div>
+  </section>
+
+  <section id="errores" class="section hidden">
+    <h2>🔎 15 preguntas de buscar errores</h2>
+    <p class="muted">Lee el código, intenta localizar el error y luego abre la solución.</p>
+
+    <div class="q"><h3>1. ¿Qué error hay aquí?</h3><pre>if (strpos($cad, 'php')) {
+   echo 'Encontrado';
+}</pre><details><summary>Ver solución</summary><div><p>El problema es que <code>strpos()</code> puede devolver <code>0</code>. Debe ser:</p><pre>if (strpos($cad, 'php') !== false) {
+   echo 'Encontrado';
+}</pre></div></details></div>
+
+    <div class="q"><h3>2. ¿Qué error hay aquí?</h3><pre>if (array_search('verde', $colores) == false) {
+   echo 'No existe';
+}</pre><details><summary>Ver solución</summary><div><p>Debe usarse <code>=== false</code>, porque la clave puede ser <code>0</code>.</p><pre>if (array_search('verde', $colores) === false) {
+   echo 'No existe';
+}</pre></div></details></div>
+
+    <div class="q"><h3>3. ¿Qué error hay aquí?</h3><pre>$a = array_fill(5, 'PHP');</pre><details><summary>Ver solución</summary><div><p><code>array_fill()</code> necesita 3 parámetros: índice inicial, cantidad y valor.</p><pre>$a = array_fill(0, 5, 'PHP');</pre></div></details></div>
+
+    <div class="q"><h3>4. ¿Qué error hay aquí?</h3><pre>echo strtolower($cadena, 0, 5);</pre><details><summary>Ver solución</summary><div><p><code>strtolower()</code> no extrae partes ni acepta esos parámetros. Si quieres extraer, usa <code>substr()</code>.</p><pre>echo strtolower($cadena);
+// o
+ echo substr($cadena, 0, 5);</pre></div></details></div>
+
+    <div class="q"><h3>5. ¿Qué error hay aquí?</h3><pre>$trozo = array_splice($a, 1, 3); // sin modificar original</pre><details><summary>Ver solución</summary><div><p>La frase está mal: <code>array_splice()</code> sí modifica el original. Para no modificarlo usa <code>array_slice()</code>.</p><pre>$trozo = array_slice($a, 1, 3);</pre></div></details></div>
+
+    <div class="q"><h3>6. ¿Qué error hay aquí?</h3><pre>$id = $_POST['id']; // formulario enviado por URL</pre><details><summary>Ver solución</summary><div><p>Si llega por URL, debe usarse <code>$_GET</code>.</p><pre>$id = $_GET['id'] ?? null;</pre></div></details></div>
+
+    <div class="q"><h3>7. ¿Qué error hay aquí?</h3><pre>$idioma = setcookie('idioma');</pre><details><summary>Ver solución</summary><div><p><code>setcookie()</code> crea o actualiza; no se usa para leer. Para leer usa <code>$_COOKIE</code>.</p><pre>$idioma = $_COOKIE['idioma'] ?? 'es';</pre></div></details></div>
+
+    <div class="q"><h3>8. ¿Qué error hay aquí?</h3><pre>$_SESSION['usuario'] = 'Ana';</pre><details><summary>Ver solución</summary><div><p>Falta iniciar la sesión antes.</p><pre>session_start();
+$_SESSION['usuario'] = 'Ana';</pre></div></details></div>
+
+    <div class="q"><h3>9. ¿Qué error hay aquí?</h3><pre>$pdo->query("SELECT * FROM alumnos WHERE id = $id");</pre><details><summary>Ver solución</summary><div><p>Si <code>$id</code> viene del usuario, hay riesgo de SQL Injection. Usa <code>prepare()</code> y <code>execute()</code>.</p><pre>$stmt = $pdo->prepare('SELECT * FROM alumnos WHERE id = :id');
+$stmt->execute(['id' => $id]);</pre></div></details></div>
+
+    <div class="q"><h3>10. ¿Qué error hay aquí?</h3><pre>echo $nombre;</pre><details><summary>Ver solución</summary><div><p>Si <code>$nombre</code> viene del usuario y lo muestras en HTML, conviene escapar con <code>htmlspecialchars()</code>.</p><pre>echo htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8');</pre></div></details></div>
+
+    <div class="q"><h3>11. ¿Qué error hay aquí?</h3><pre>$ok = filter_var($mail, FILTER_VALIDATE_URL); // validar email</pre><details><summary>Ver solución</summary><div><p>El filtro no corresponde. Para email usa <code>FILTER_VALIDATE_EMAIL</code>.</p><pre>$ok = filter_var($mail, FILTER_VALIDATE_EMAIL);</pre></div></details></div>
+
+    <div class="q"><h3>12. ¿Qué error hay aquí?</h3><pre>$sql = "INSERT INTO usuarios(pass) VALUES('$pass')";</pre><details><summary>Ver solución</summary><div><p>No se debe guardar la contraseña en claro. Debe usarse <code>password_hash()</code>.</p><pre>$hash = password_hash($pass, PASSWORD_DEFAULT);
+$sql = "INSERT INTO usuarios(pass) VALUES(:pass)";</pre></div></details></div>
+
+    <div class="q"><h3>13. ¿Qué error hay aquí?</h3><pre>if (password_hash($pass, $hash)) {
+   echo 'Login correcto';
+}</pre><details><summary>Ver solución</summary><div><p>Para comprobar una contraseña frente a su hash se usa <code>password_verify()</code>.</p><pre>if (password_verify($pass, $hash)) {
+   echo 'Login correcto';
+}</pre></div></details></div>
+
+    <div class="q"><h3>14. ¿Qué error hay aquí?</h3><pre>echo date('d/F/Y'); // mes en español garantizado</pre><details><summary>Ver solución</summary><div><p>No está garantizado en español. <code>F</code> suele salir en inglés sin tratamiento adicional.</p></div></details></div>
+
+    <div class="q"><h3>15. ¿Qué error hay aquí?</h3><pre>if (isset($v) == false) {
+   echo 'Está vacía';
+}</pre><details><summary>Ver solución</summary><div><p><code>isset()</code> solo comprueba si existe y no es null. Si quieres saber si está vacía, usa <code>empty()</code>.</p><pre>if (empty($v)) {
+   echo 'Está vacía';
+}</pre></div></details></div>
+  </section>
+</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function gradeMC(name, correct, explanation){
+  const selected = document.querySelector(`input[name="${name}"]:checked`);
+  const box = document.getElementById(name + '_r');
+  if(!selected){
+    box.innerHTML = '<span class="bad">❗ Marca una opción.</span>';
+    return;
+  }
+  if(selected.value === correct){
+    box.innerHTML = '<span class="ok">✅ Correcto.</span> ' + explanation;
+  } else {
+    box.innerHTML = `<span class="bad">❌ Incorrecto.</span> ${explanation}`;
+  }
+}
+
+function showTestScore(){
+  const answers = {
+    t1:'B',t2:'A',t3:'B',t4:'A',t5:'B',t6:'B',t7:'A',t8:'B',t9:'B',t10:'A',t11:'B',t12:'A',t13:'B',t14:'C',t15:'B'
+  };
+  let ok = 0;
+  for (const [q,a] of Object.entries(answers)) {
+    const selected = document.querySelector(`input[name="${q}"]:checked`);
+    if(selected && selected.value === a) ok++;
+  }
+  document.getElementById('testScore').innerHTML = `Has acertado <strong>${ok}</strong> de 15.`;
+}
+</script>
+</body>
+</html>

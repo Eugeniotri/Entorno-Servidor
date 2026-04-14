@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laravel · Práctica tipo examen</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1f2937;
+      --soft: #0b1220;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255,255,255,0.1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #0b1220, #0f172a);
+      color: var(--text);
+    }
+
+    .wrap {
+      width: min(1000px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 18px 0 40px;
+    }
+
+    .hero, .block, .exercise {
+      background: rgba(31,41,55,.95);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+    h1 { color: var(--accent); font-size: 1.8rem; }
+    h2 { color: var(--accent); font-size: 1.25rem; }
+    h3 { font-size: 1.05rem; }
+    p { line-height: 1.5; }
+
+    .muted { color: var(--muted); }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: .9rem;
+      margin: 4px 6px 0 0;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,18,32,.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav button, .btn {
+      background: var(--accent);
+      color: #08111f;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background: #1e3a5f;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .exercise {
+      background: #111827;
+    }
+
+    .level {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .facil { background: rgba(34,197,94,.15); color: #86efac; }
+    .medio { background: rgba(245,158,11,.15); color: #fcd34d; }
+    .dificil { background: rgba(239,68,68,.15); color: #fca5a5; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 8px 0 10px;
+      font-family: Consolas, monospace;
+      font-size: .95rem;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    details {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b1220;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 10px 12px;
+      font-weight: bold;
+    }
+
+    .inside {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #020617;
+      padding: 12px;
+      border-radius: 10px;
+      color: #bae6fd;
+      overflow-x: auto;
+    }
+
+    .hint { color: #fcd34d; }
+    .ok { color: var(--ok); }
+    .bad { color: var(--bad); }
+
+    ul.checks {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    .top-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+  </style>
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap" id="top">
+    <div class="hero">
+      <h1>Laravel · Práctica tipo examen</h1>
+      <p>Este HTML está centrado en lo que más suele caer cuando te ponen código delante: <strong>rellenar huecos</strong>, <strong>decir si está bien o mal</strong>, y <strong>explicar qué hace</strong>. Recorre todo el flujo: crear proyecto, configurar <code>.env</code>, rutas, controladores, vistas, Blade, formularios, validación, modelos, migraciones y relaciones.</p>
+      <div>
+        <span class="pill">Proyecto</span>
+        <span class="pill">.env</span>
+        <span class="pill">routes/web.php</span>
+        <span class="pill">Controllers</span>
+        <span class="pill">Views</span>
+        <span class="pill">Blade</span>
+        <span class="pill">Validación</span>
+        <span class="pill">Eloquent</span>
+        <span class="pill">Migraciones</span>
+        <span class="pill">Relaciones</span>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="row">
+        <button onclick="showSection('guia')">📘 Guía rápida</button>
+        <button onclick="showSection('rellenar')">✍️ Rellenar código</button>
+        <button onclick="showSection('bienmal')">✅❌ Está bien o mal</button>
+        <button onclick="showSection('explicar')">🧠 Explicar código</button>
+        <button onclick="showSection('repaso')">🎯 Repaso final</button>
+      </div>
+    </div>
+
+    <section id="guia" class="section active">
+      <div class="block">
+        <h2>Orden para memorizar</h2>
+        <p><strong>Proyecto → .env → ruta → controlador → vista → formulario → validación → modelo → migración → relación</strong></p>
+      </div>
+
+      <div class="block">
+        <h2>Chuleta mínima de examen</h2>
+        <pre>composer global require laravel/installer
+laravel new Gestion
+php artisan serve
+
+php artisan make:controller ClienteController
+php artisan make:controller PruebaController --invokable
+php artisan make:controller LibroController --resource
+php artisan make:model Libro
+php artisan make:model Libro -mcr
+php artisan make:migration create_libros_table --create=libros
+php artisan migrate
+php artisan migrate:rollback</pre>
+      </div>
+
+      <div class="block">
+        <h2>Errores típicos que debes detectar</h2>
+        <ul class="checks">
+          <li>Usar <strong>invoke()</strong> en vez de <strong>__invoke()</strong>.</li>
+          <li>Olvidar <strong>@csrf</strong> en formularios POST.</li>
+          <li>Pensar que Blade sustituye al controlador.</li>
+          <li>Confundir <strong>find()</strong> con <strong>findOrFail()</strong>.</li>
+          <li>Subir el archivo <strong>.env</strong> al repositorio.</li>
+          <li>Usar lógica compleja en la vista en vez de preparar datos en el controlador.</li>
+          <li>No recordar que <strong>Request $request</strong> se inyecta automáticamente.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="rellenar" class="section">
+      <div class="exercise">
+        <span class="level facil">Fácil</span>
+        <h3>1. Crear proyecto</h3>
+        <p>Completa los comandos para instalar Laravel, crear un proyecto llamado <strong>Gestion</strong> y arrancar el servidor local.</p>
+        <textarea placeholder="Escribe aquí los comandos..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>composer global require laravel/installer
+laravel new Gestion
+php artisan serve</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level facil">Fácil</span>
+        <h3>2. Configurar .env</h3>
+        <p>Rellena los datos básicos de conexión a MySQL en el archivo <strong>.env</strong>.</p>
+        <textarea placeholder="APP_NAME=
+DB_CONNECTION=
+DB_HOST=
+DB_PORT=
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD="></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>APP_NAME=MiProyecto
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=mi_bd
+DB_USERNAME=root
+DB_PASSWORD=</pre><p class="hint">Recuerda: <strong>.env no se sube</strong> al repositorio.</p></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level facil">Fácil</span>
+        <h3>3. Ruta simple</h3>
+        <p>Escribe una ruta que devuelva el texto <strong>Hola, es mi primera ruta</strong>.</p>
+        <textarea placeholder="Escribe la ruta en routes/web.php..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>use Illuminate\Support\Facades\Route;
+
+Route::get('/hola', function () {
+    return 'Hola, es mi primera ruta';
+});</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>4. Ruta con parámetro opcional</h3>
+        <p>Completa una ruta para <code>/hola/{nombre?}</code> que muestre <strong>Anonimo</strong> si no llega nombre.</p>
+        <textarea placeholder="Escribe la ruta completa..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>Route::get('/hola/{nombre?}', function ($nombre = 'Anonimo') {
+    return "Hola, $nombre";
+});</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>5. Crear controlador y método</h3>
+        <p>Rellena el comando y el método para crear <strong>ClienteController</strong> con un método <strong>alta()</strong> que devuelva un texto.</p>
+        <textarea placeholder="Comando artisan + código del método..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>php artisan make:controller ClienteController
+
+class ClienteController extends Controller
+{
+    public function alta()
+    {
+        return 'Llamando al metodo alta()';
+    }
+}</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>6. Controlador invokable</h3>
+        <p>Escribe el comando correcto y el método correcto de un controlador de un solo método.</p>
+        <textarea placeholder="Comando + método..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>php artisan make:controller PruebaController --invokable
+
+class PruebaController extends Controller
+{
+    public function __invoke(Request $request)
+    {
+        return view('miVista');
+    }
+}</pre><p class="bad">Trampa clásica: no es <strong>invoke()</strong>, sino <strong>__invoke()</strong>.</p></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>7. Vista con Blade</h3>
+        <p>Completa una vista que muestre nombre y apellidos, y un <code>@if</code> para mayoría de edad.</p>
+        <textarea placeholder="Escribe el código Blade..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>&lt;h1&gt;Hola {{ $nombre }} {{ $apellidos }}&lt;/h1&gt;
+
+@if($edad >= 18)
+    &lt;p&gt;Mayor de edad&lt;/p&gt;
+@else
+    &lt;p&gt;Menor de edad&lt;/p&gt;
+@endif</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>8. Formulario con CSRF</h3>
+        <p>Escribe un formulario POST que envíe un campo nombre a la ruta <code>clientes.alta</code> y recupere el valor anterior con <code>old()</code>.</p>
+        <textarea placeholder="Escribe el formulario..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>&lt;form action="{{ route('clientes.alta') }}" method="post"&gt;
+    @csrf
+    &lt;input type="text" name="nombre" value="{{ old('nombre') }}"&gt;
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level dificil">Difícil</span>
+        <h3>9. Validación en controlador</h3>
+        <p>Rellena una validación con reglas para nombre, apellidos y dni, y mensajes personalizados.</p>
+        <textarea placeholder="Escribe el método con $request->validate()..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>public function insertar(Request $request)
+{
+    $request->validate([
+        'nombre' => 'required|min:4',
+        'apellidos' => 'required|min:4',
+        'dni' => 'required|min:9'
+    ], [
+        'nombre.required' => 'El nombre es obligatorio',
+        'apellidos.required' => 'Los apellidos son obligatorios',
+        'dni.required' => 'El DNI es obligatorio'
+    ]);
+
+    // Procesar formulario
+}</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level dificil">Difícil</span>
+        <h3>10. Modelo + migración + controlador resource</h3>
+        <p>Escribe el comando único para crear modelo, migración y controlador resource de <strong>Libro</strong>.</p>
+        <textarea placeholder="Escribe el comando artisan..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>php artisan make:model Libro -mcr</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level dificil">Difícil</span>
+        <h3>11. Relación 1 a N</h3>
+        <p>Completa los métodos para que un Autor tenga muchos Libros y un Libro pertenezca a un Autor.</p>
+        <textarea placeholder="Escribe ambos modelos..."></textarea>
+        <details><summary>Ver solución</summary><div class="inside"><pre>class Autor extends Model
+{
+    public function libros()
+    {
+        return $this->hasMany(Libro::class);
+    }
+}
+
+class Libro extends Model
+{
+    public function autor()
+    {
+        return $this->belongsTo(Autor::class);
+    }
+}</pre></div></details>
+      </div>
+    </section>
+
+    <section id="bienmal" class="section">
+      <div class="exercise">
+        <span class="level facil">Fácil</span>
+        <h3>1. ¿Está bien o mal?</h3>
+        <pre>public function invoke(Request $request)
+{
+    return view('miVista');
+}</pre>
+        <p>Escribe si está bien o mal y corrígelo.</p>
+        <textarea placeholder="Escribe tu corrección..."></textarea>
+        <details><summary>Ver respuesta</summary><div class="inside"><p class="bad">Está mal.</p><pre>public function __invoke(Request $request)
+{
+    return view('miVista');
+}</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level facil">Fácil</span>
+        <h3>2. ¿Está bien o mal?</h3>
+        <pre>&lt;form action="{{ route('clientes.alta') }}" method="post"&gt;
+    &lt;input type="text" name="nombre"&gt;
+&lt;/form&gt;</pre>
+        <p>Indica el error principal.</p>
+        <textarea placeholder="Escribe tu respuesta..."></textarea>
+        <details><summary>Ver respuesta</summary><div class="inside"><p class="bad">Falta <strong>@csrf</strong>.</p><pre>&lt;form action="{{ route('clientes.alta') }}" method="post"&gt;
+    @csrf
+    &lt;input type="text" name="nombre"&gt;
+&lt;/form&gt;</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>3. ¿Está bien o mal?</h3>
+        <pre>return view('inicio', ['nombre']);</pre>
+        <p>Explica qué está mal.</p>
+        <textarea placeholder="Escribe tu respuesta..."></textarea>
+        <details><summary>Ver respuesta</summary><div class="inside"><p class="bad">Está mal porque no se está enviando bien la variable.</p><pre>return view('inicio', compact('nombre'));</pre><p>o también:</p><pre>return view('inicio', ['nombre' => $nombre]);</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>4. ¿Está bien o mal?</h3>
+        <pre>class Libro extends Model
+{
+    protected $table = 'libro';
+}</pre>
+        <p>¿Es obligatorio ese <code>$table</code>?</p>
+        <textarea placeholder="Escribe tu respuesta..."></textarea>
+        <details><summary>Ver respuesta</summary><div class="inside"><p class="bad">Normalmente no. Si el modelo es <strong>Libro</strong>, Laravel ya asume la tabla <strong>libros</strong>.</p><p>Solo haría falta si la tabla no sigue la convención.</p></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>5. ¿Está bien o mal?</h3>
+        <pre>Libro::find($id);</pre>
+        <p>Si quieres devolver 404 cuando no exista, ¿está bien?</p>
+        <textarea placeholder="Escribe tu respuesta..."></textarea>
+        <details><summary>Ver respuesta</summary><div class="inside"><p class="bad">No sería lo mejor.</p><pre>Libro::findOrFail($id);</pre><p><strong>findOrFail()</strong> es preferible cuando quieres error 404 si no existe.</p></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level dificil">Difícil</span>
+        <h3>6. ¿Está bien o mal?</h3>
+        <pre>@foreach($clientes as $cliente)
+    {{ $cliente }}
+@endif</pre>
+        <p>Busca el error.</p>
+        <textarea placeholder="Escribe la corrección..."></textarea>
+        <details><summary>Ver respuesta</summary><div class="inside"><p class="bad">Está mal cerrado. Un <strong>@foreach</strong> se cierra con <strong>@endforeach</strong>.</p><pre>@foreach($clientes as $cliente)
+    {{ $cliente }}
+@endforeach</pre></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level dificil">Difícil</span>
+        <h3>7. ¿Está bien o mal?</h3>
+        <pre>php artisan migrate:fresh</pre>
+        <p>¿Es seguro usarlo en producción?</p>
+        <textarea placeholder="Escribe tu respuesta..."></textarea>
+        <details><summary>Ver respuesta</summary><div class="inside"><p class="bad">No. <strong>migrate:fresh</strong> elimina tablas y datos. Solo debe usarse en desarrollo.</p></div></details>
+      </div>
+    </section>
+
+    <section id="explicar" class="section">
+      <div class="exercise">
+        <span class="level facil">Fácil</span>
+        <h3>1. Explica qué hace este código</h3>
+        <pre>Route::get('/clientes', function () {
+    return 'Listado de clientes';
+})->name('ruta_clientes');</pre>
+        <textarea placeholder="Explícalo con tus palabras..."></textarea>
+        <details><summary>Ver explicación</summary><div class="inside"><p>Crea una ruta GET para <strong>/clientes</strong>, devuelve el texto <strong>Listado de clientes</strong> y además le pone el nombre <strong>ruta_clientes</strong> para poder usarla luego con <code>route('ruta_clientes')</code>.</p></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>2. Explica qué hace este código</h3>
+        <pre>return redirect()->route('inicio')->with('mensaje', 'Mensaje enviado correctamente');</pre>
+        <textarea placeholder="Explícalo con tus palabras..."></textarea>
+        <details><summary>Ver explicación</summary><div class="inside"><p>Redirige a la ruta llamada <strong>inicio</strong> y guarda un mensaje en sesión para mostrarlo después en la siguiente petición.</p></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level medio">Medio</span>
+        <h3>3. Explica qué hace este código</h3>
+        <pre>public function store(Request $request)</pre>
+        <textarea placeholder="Explícalo con tus palabras..."></textarea>
+        <details><summary>Ver explicación</summary><div class="inside"><p>Laravel <strong>inyecta automáticamente</strong> el objeto <code>Request</code> en el método para que puedas acceder a los datos enviados por el usuario.</p></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level dificil">Difícil</span>
+        <h3>4. Explica qué hace este código</h3>
+        <pre>$libros = Libro::where('precio', '&lt;', 10)
+    ->where('precio', '&gt;', 5)
+    ->orderBy('titulo', 'ASC')
+    ->get();</pre>
+        <textarea placeholder="Explícalo con tus palabras..."></textarea>
+        <details><summary>Ver explicación</summary><div class="inside"><p>Busca libros con precio <strong>menor que 10</strong> y <strong>mayor que 5</strong>, los ordena por título en ascendente y obtiene el resultado final.</p></div></details>
+      </div>
+
+      <div class="exercise">
+        <span class="level dificil">Difícil</span>
+        <h3>5. Explica qué hace este código</h3>
+        <pre>$libros = Libro::with('autor')->get();</pre>
+        <textarea placeholder="Explícalo con tus palabras..."></textarea>
+        <details><summary>Ver explicación</summary><div class="inside"><p>Carga los libros y además <strong>precarga</strong> la relación autor. Esto evita hacer consultas repetidas y ayuda a evitar el problema <strong>N+1</strong>.</p></div></details>
+      </div>
+    </section>
+
+    <section id="repaso" class="section">
+      <div class="block">
+        <h2>Repaso final de examen</h2>
+        <p>Si antes del examen quieres comprobar si vas bien, asegúrate de poder responder sin mirar estas preguntas:</p>
+        <ul class="checks">
+          <li>¿Qué comandos usas para crear proyecto y arrancarlo?</li>
+          <li>¿Qué datos mínimos van en <strong>.env</strong> para la base de datos?</li>
+          <li>¿Cómo se define una ruta GET simple? ¿Y con parámetro opcional?</li>
+          <li>¿Cómo se crea un controlador normal, uno invokable y uno resource?</li>
+          <li>¿Qué hace Blade y qué no debe hacer?</li>
+          <li>¿Qué no puede faltar en un formulario POST?</li>
+          <li>¿Cómo validas datos en el controlador? ¿Y con Form Request?</li>
+          <li>¿Qué significa que <strong>Request</strong> se inyecta automáticamente?</li>
+          <li>¿Qué es Eloquent y qué convención siguen modelo y tabla?</li>
+          <li>¿Qué hacen <strong>up()</strong> y <strong>down()</strong> en migraciones?</li>
+          <li>¿Qué diferencia hay entre <strong>find()</strong> y <strong>findOrFail()</strong>?</li>
+          <li>¿Qué métodos usas para relaciones 1 a N y N a N?</li>
+          <li>¿Qué hace <strong>with()</strong> y por qué es importante?</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2>Mini chuleta final</h2>
+        <pre>Proyecto:
+laravel new Gestion
+php artisan serve
+
+Controladores:
+php artisan make:controller ClienteController
+php artisan make:controller PruebaController --invokable
+php artisan make:controller LibroController --resource
+
+Modelos y migraciones:
+php artisan make:model Libro
+php artisan make:model Libro -mcr
+php artisan make:migration create_libros_table --create=libros
+php artisan migrate
+php artisan migrate:rollback
+
+Claves de examen:
+__invoke()
+@csrf
+$request->validate()
+old('campo')
+$errors
+findOrFail()
+hasMany / belongsTo / belongsToMany
+with('relacion')</pre>
+        <a class="top-link" href="#top">↑ Volver arriba</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

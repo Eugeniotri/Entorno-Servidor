@@ -5,8 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Entorno Servidor - Índice de Unidades</title>
-  <meta name="description"
-    content="Portal de estudio atractivo para las unidades de Entorno Servidor. Preparado para GitHub Pages." />
+
   <style>
     :root {
       --bg-1: #0b1020;
@@ -25,439 +24,197 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       margin: 0;
-      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      font-family: Arial;
       color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(120, 166, 255, 0.18), transparent 30%),
-        radial-gradient(circle at 85% 15%, rgba(110, 243, 214, 0.16), transparent 24%),
-        linear-gradient(160deg, var(--bg-1), var(--bg-2));
-      min-height: 100vh;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+      background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
     }
 
     .container {
       width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
+      margin: auto;
     }
 
     .hero {
-      padding: 48px 0 28px;
+      padding: 40px 0;
     }
 
     .hero-box {
-      position: relative;
-      overflow: hidden;
       border: 1px solid var(--card-border);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
-      backdrop-filter: blur(12px);
-      box-shadow: var(--shadow);
-      border-radius: 32px;
-      padding: 34px;
-    }
-
-    .hero-box::before,
-    .hero-box::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(20px);
-      opacity: .5;
-      pointer-events: none;
-    }
-
-    .hero-box::before {
-      width: 220px;
-      height: 220px;
-      background: rgba(120, 166, 255, 0.18);
-      right: -60px;
-      top: -60px;
-    }
-
-    .hero-box::after {
-      width: 160px;
-      height: 160px;
-      background: rgba(110, 243, 214, 0.14);
-      left: -40px;
-      bottom: -50px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--accent-2);
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: .02em;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 25px;
     }
 
     h1 {
-      margin: 18px 0 14px;
-      font-size: clamp(2rem, 4vw, 3.8rem);
-      line-height: 1.05;
-    }
-
-    .hero p {
-      margin: 0;
-      max-width: 820px;
-      color: var(--muted);
-      font-size: 1.05rem;
+      margin: 0 0 10px;
     }
 
     .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 24px;
+      margin-top: 20px;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      font-weight: 700;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #4f7fff);
-      color: #08111f;
-      border-color: transparent;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-right: 10px;
+      background: var(--accent);
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 10px 0 18px;
-    }
-
-    .section-title h2 {
-      margin: 0;
-      font-size: 1.4rem;
-    }
-
-    .section-title span {
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    .units {
-      padding: 12px 0 34px;
+      background: #1e3a5f;
+      color: white;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
+      gap: 15px;
     }
 
     .card {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-height: 230px;
-      padding: 22px;
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      padding: 15px;
+      border-radius: 15px;
+      background: var(--card);
       border: 1px solid var(--card-border);
-      box-shadow: var(--shadow);
-      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      transition: 0.2s;
     }
 
     .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(120, 166, 255, 0.5);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: auto -30px -40px auto;
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(120, 166, 255, 0.25), transparent 70%);
-      pointer-events: none;
+      transform: translateY(-5px);
     }
 
     .tag {
-      align-self: flex-start;
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: rgba(120, 166, 255, 0.16);
-      color: #d8e5ff;
-      font-size: .82rem;
-      font-weight: 800;
-      letter-spacing: .02em;
-    }
-
-    .card h3 {
-      margin: 0;
-      font-size: 1.2rem;
-      line-height: 1.25;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .96rem;
-      line-height: 1.55;
-      flex-grow: 1;
+      background: rgba(120, 166, 255, 0.2);
+      padding: 5px 10px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 10px;
     }
 
     .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      color: #dbe6ff;
-      font-size: .92rem;
-      font-weight: 600;
-    }
-
-    .meta small {
-      color: var(--accent-2);
-      font-weight: 700;
-      letter-spacing: .02em;
-    }
-
-    .tips {
-      padding: 8px 0 56px;
-    }
-
-    .tips-box {
-      border-radius: 28px;
-      border: 1px solid var(--card-border);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
-      box-shadow: var(--shadow);
-      padding: 28px;
-    }
-
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .tip {
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 18px;
-    }
-
-    .tip strong {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 1rem;
-    }
-
-    .tip p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    footer {
-      padding: 0 0 34px;
-      color: var(--muted);
-      text-align: center;
-      font-size: .92rem;
-    }
-
-    @media (max-width: 640px) {
-      .hero-box {
-        padding: 24px;
-        border-radius: 26px;
-      }
-
-      .card {
-        min-height: 210px;
-      }
+      margin-top: 10px;
+      font-size: 0.9em;
     }
   </style>
 </head>
 
 <body>
-  <header class="hero">
-    <div class="container">
+
+  <div class="container">
+
+    <div class="hero">
       <div class="hero-box">
-        <div class="eyebrow">📘 Entorno Servidor · Guía de estudio</div>
-        <h1>Índice visual de unidades para estudiar mejor</h1>
-        <p>
-          Página principal preparada para GitHub Pages. Cada unidad enlaza a su archivo HTML y está pensada para que
-          luego la vayas desarrollando con un estilo claro, atractivo y cómodo para repasar antes del examen.
-        </p>
+        <h1>📘 Entorno Servidor</h1>
+        <p>Índice completo para estudiar todas las unidades y practicar para examen.</p>
+
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#unidades">Ver unidades</a>
-          <a class="btn btn-secondary" href="uf1.html">Abrir UF1</a>
-          <a class="btn btn-secondary" href="montgo.html">Abrir MongoDB</a>
+          <a class="btn" href="#unidades">Ver unidades</a>
+          <a class="btn-secondary btn" href="montgo.html">MongoDB</a>
+          <a class="btn-secondary btn" href="laravel.html">Laravel</a>
+          <a class="btn-secondary btn" href="api_php.html">API PHP</a>
         </div>
       </div>
     </div>
-  </header>
 
-  <main>
-    <section class="units" id="unidades">
-      <div class="container">
-        <div class="section-title">
-          <h2>Unidades del módulo</h2>
-          <span>Haz clic en cualquier tarjeta para abrir su tema</span>
+    <div id="unidades" class="grid">
+
+      <a class="card" href="uf1.html">
+        <div class="tag">UF1</div>
+        <h3>Introducción</h3>
+        <p>Conceptos básicos cliente-servidor.</p>
+      </a>
+
+      <a class="card" href="uf2.html">
+        <div class="tag">UF2</div>
+        <h3>PHP básico</h3>
+        <p>Variables, estructuras y lógica.</p>
+      </a>
+
+      <a class="card" href="uf3.html">
+        <div class="tag">UF3</div>
+        <h3>PHP avanzado</h3>
+        <p>Sesiones, formularios y estructura.</p>
+      </a>
+
+      <a class="card" href="uf4.html">
+        <div class="tag">UF4</div>
+        <h3>Acceso a datos</h3>
+        <p>Bases de datos, archivos y MongoDB.</p>
+      </a>
+
+      <a class="card" href="uf5.html">
+        <div class="tag">UF5</div>
+        <h3>Frameworks I</h3>
+        <p>Introducción a Laravel.</p>
+      </a>
+
+      <a class="card" href="uf6.html">
+        <div class="tag">UF6</div>
+        <h3>Frameworks II</h3>
+        <p>Laravel avanzado.</p>
+      </a>
+
+      <a class="card" href="uf7.html">
+        <div class="tag">UF7</div>
+        <h3>Servicios web</h3>
+        <p>APIs y JSON.</p>
+      </a>
+
+      <a class="card" href="uf8.html">
+        <div class="tag">UF8</div>
+        <h3>Aplicaciones híbridas</h3>
+        <p>Cliente + servidor.</p>
+      </a>
+
+      <a class="card" href="uf9.html">
+        <div class="tag">UF9</div>
+        <h3>Cloud</h3>
+        <p>Despliegue y servidores.</p>
+      </a>
+
+      <!-- Mongo -->
+      <a class="card" href="montgo.html">
+        <div class="tag">EXTRA</div>
+        <h3>MongoDB</h3>
+        <p>find(), $gt, $lt, $or, insertOne, updateOne, deleteOne.</p>
+        <div class="meta">🔥 Examen</div>
+      </a>
+
+      <!-- Laravel -->
+      <a class="card" href="laravel.html">
+        <div class="tag" style="background: rgba(34,197,94,0.2); color:#86efac;">
+          LARAVEL
         </div>
+        <h3>Laravel completo</h3>
+        <p>
+          Práctica de rutas, controladores, vistas, validación,
+          Eloquent, migraciones y relaciones tipo examen.
+        </p>
+        <div class="meta">🔥 IMPORTANTE</div>
+      </a>
 
-        <div class="grid">
-          <a class="card" href="uf1.html">
-            <div class="tag">UF1</div>
-            <h3>Introducción al lado servidor de las aplicaciones web</h3>
-            <p>Fundamentos, evolución de la web, cliente-servidor, arquitecturas, entorno de desarrollo y conceptos
-              clave para arrancar fuerte.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>Repaso base</small></div>
-          </a>
-
-          <a class="card" href="uf2.html">
-            <div class="tag">UF2</div>
-            <h3>PHP básico</h3>
-            <p>Variables, operadores, condicionales, bucles, funciones y primeras prácticas con PHP para construir una
-              base sólida.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>Fundamentos PHP</small></div>
-          </a>
-
-          <a class="card" href="uf3.html">
-            <div class="tag">UF3</div>
-            <h3>PHP avanzado</h3>
-            <p>Trabajo más profundo con estructuras, sesiones, formularios, organización del código y técnicas más
-              completas de servidor.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>Nivel medio</small></div>
-          </a>
-
-          <a class="card" href="uf4.html">
-            <div class="tag">UF4</div>
-            <h3>Acceso a datos con PHP</h3>
-            <p>Conexión a bases de datos, consultas, inserciones, modificaciones y buenas prácticas para trabajar con
-              datos reales.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>Base de datos</small></div>
-          </a>
-
-          <a class="card" href="uf5.html">
-            <div class="tag">UF5</div>
-            <h3>Frameworks para PHP I</h3>
-            <p>Primer contacto con frameworks, estructura de proyectos, rutas, controladores y forma profesional de
-              organizar el desarrollo.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>Frameworks</small></div>
-          </a>
-
-          <a class="card" href="uf6.html">
-            <div class="tag">UF6</div>
-            <h3>Frameworks para PHP II</h3>
-            <p>Continuación práctica con más profundidad: vistas, lógica, integración y ampliación del trabajo iniciado
-              en la unidad anterior.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>Profundización</small></div>
-          </a>
-
-          <a class="card" href="uf7.html">
-            <div class="tag">UF7</div>
-            <h3>Servicios web</h3>
-            <p>Conceptos de APIs, intercambio de datos, formatos como JSON y comunicación entre aplicaciones y
-              servicios.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>APIs y servicios</small></div>
-          </a>
-
-          <a class="card" href="uf8.html">
-            <div class="tag">UF8</div>
-            <h3>Aplicaciones web híbridas</h3>
-            <p>Integración entre cliente y servidor, combinación de tecnologías y desarrollo de aplicaciones más
-              completas e interactivas.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>Integración</small></div>
-          </a>
-
-          <a class="card" href="uf9.html">
-            <div class="tag">UF9</div>
-            <h3>Servidores en la nube</h3>
-            <p>Despliegue, publicación, entornos cloud y conceptos esenciales para llevar proyectos a producción de
-              forma moderna.</p>
-            <div class="meta"><span>Entrar en la unidad</span><small>Cloud</small></div>
-          </a>
-
-          <a class="card" href="montgo.html">
-            <div class="tag">EXTRA</div>
-            <h3>MongoDB · Práctica y repaso</h3>
-            <p>Consultas con <code>find()</code>, operadores como <code>$gt</code>, <code>$lt</code> y <code>$or</code>,
-              además de <code>insertOne()</code>, <code>updateOne()</code> y <code>deleteOne()</code>.</p>
-            <div class="meta"><span>Entrar en MongoDB</span><small>Repaso examen</small></div>
-          </a>
+      <!-- API PHP -->
+      <a class="card" href="api_php.html">
+        <div class="tag" style="background: rgba(255,193,7,0.2); color:#fde68a;">
+          API PHP
         </div>
-      </div>
-    </section>
+        <h3>Funciones PHP (API)</h3>
+        <p>
+          Variables, arrays, strings, PDO, sesiones, cookies y seguridad con test y práctica.
+        </p>
+        <div class="meta">🔥 MUY EXAMEN</div>
+      </a>
 
-    <section class="tips">
-      <div class="container">
-        <div class="tips-box">
-          <div class="section-title">
-            <h2>Cómo usar esta web para estudiar</h2>
-            <span>Ideal para GitHub Pages</span>
-          </div>
-          <div class="tips-grid">
-            <div class="tip">
-              <strong>1. Entra por el índice</strong>
-              <p>Usa esta portada como panel principal para acceder rápido a cada unidad sin perderte entre archivos.
-              </p>
-            </div>
-            <div class="tip">
-              <strong>2. Mantén el mismo estilo</strong>
-              <p>Desarrolla cada unidad con el mismo diseño visual para que todo quede uniforme y agradable al estudiar.
-              </p>
-            </div>
-            <div class="tip">
-              <strong>3. Añade teoría + test</strong>
-              <p>En cada UF puedes repetir el modelo de UF1: resumen corto, puntos clave y cuestionario autocorregible.
-              </p>
-            </div>
-            <div class="tip">
-              <strong>4. Súbelo a GitHub Pages</strong>
-              <p>Con todos los archivos en el mismo repositorio, index.html actuará como página inicial pública.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+    </div>
 
-  <footer>
-    Hecho para estudiar Entorno Servidor con un estilo limpio, visual y fácil de ampliar unidad a unidad.
-  </footer>
+  </div>
+
 </body>
 
 </html>
