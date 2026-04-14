@@ -1,0 +1,104 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cuerpo de la página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f7;
+}
+
+/* Título */
+header {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Contenedor principal */
+main {
+    width: 400px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Inputs, selects  */
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="checkbox"] {
+    margin-right: 6px;
+    margin-top: 15px;
+}
+
+/*para el checkbox*/
+
+.terminos {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.terminos label {
+    display: inline;
+    margin: 0;
+    margin-left: 6px;
+    font-weight: normal;
+}
+
+/* Radios */
+fieldset {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+fieldset label {
+    display: inline;
+    font-weight: normal;
+    margin-right: 10px;
+}
+
+/* Botón */
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Hover botón */
+button:hover {
+    background-color: #005fa3;
+}
+.error{
+ border:2px solid red;   
+}
+.mensaje-error {
+    color: red;
+    font-size: 14px;
+    margin-top: 4px;
+    margin-bottom: 8px;
+}

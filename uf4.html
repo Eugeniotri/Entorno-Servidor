@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UF4 Acceso a Datos con PHP - Resumen + Test</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#2563eb;
+      --ok:#166534;
+      --okbg:#dcfce7;
+      --bad:#991b1b;
+      --badbg:#fee2e2;
+      --border:#dbe4f0;
+      --code:#0f172a;
+      --codeText:#e5e7eb;
+      --warn:#92400e;
+      --warnbg:#fef3c7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:16px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px;
+      margin-bottom:16px;
+      box-shadow:0 8px 24px rgba(15,23,42,.06);
+    }
+    h1,h2,h3{margin:0 0 10px}
+    h1{font-size:1.8rem}
+    h2{font-size:1.35rem; color:#111827}
+    h3{font-size:1.05rem}
+    .sub{color:var(--muted)}
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#dbeafe;
+      color:#1d4ed8;
+      font-size:.85rem;
+      margin:4px 6px 0 0;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+    @media(min-width:760px){
+      .grid-2{grid-template-columns:1fr 1fr}
+    }
+    .mini{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      background:#fbfdff;
+    }
+    ul{margin:8px 0 0 18px; padding:0}
+    li{margin:6px 0}
+    code, pre{
+      font-family:Consolas, Monaco, monospace;
+    }
+    pre{
+      background:var(--code);
+      color:var(--codeText);
+      padding:12px;
+      border-radius:12px;
+      overflow:auto;
+      font-size:.92rem;
+    }
+    .alert{
+      background:var(--warnbg);
+      color:var(--warn);
+      border:1px solid #fcd34d;
+      border-radius:12px;
+      padding:10px 12px;
+      margin-top:10px;
+    }
+    .q{
+      border-top:1px solid var(--border);
+      padding-top:14px;
+      margin-top:14px;
+    }
+    .q:first-child{border-top:none; padding-top:0; margin-top:0}
+    .options label{
+      display:block;
+      padding:10px 12px;
+      margin:8px 0;
+      border:1px solid var(--border);
+      border-radius:12px;
+      cursor:pointer;
+      background:#fff;
+    }
+    .options input{margin-right:8px}
+    button{
+      border:none;
+      background:var(--primary);
+      color:white;
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    button.secondary{
+      background:#475569;
+    }
+    .result{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:12px;
+      display:none;
+    }
+    .ok{
+      background:var(--okbg);
+      color:var(--ok);
+      border:1px solid #86efac;
+    }
+    .bad{
+      background:var(--badbg);
+      color:var(--bad);
+      border:1px solid #fca5a5;
+    }
+    .score{
+      position:sticky;
+      bottom:10px;
+      background:#111827;
+      color:white;
+      border-radius:16px;
+      padding:12px;
+      box-shadow:0 8px 24px rgba(0,0,0,.18);
+    }
+    .toplink{
+      text-decoration:none;
+      color:white;
+      opacity:.9;
+      float:right;
+      margin-left:8px;
+    }
+    .small{font-size:.92rem; color:var(--muted)}
+    .accent{color:#1d4ed8; font-weight:bold}
+  </style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <section class="card">
+    <h1>UF4 · Acceso a Datos con PHP</h1>
+    <p class="sub">Resumen esquemático para memorizar + batería de test autocorregible. Hecho para repasar lo más importante y lo más preguntable del tema.</p>
+    <div>
+      <span class="pill">Archivos</span>
+      <span class="pill">XML</span>
+      <span class="pill">JSON</span>
+      <span class="pill">PDO</span>
+      <span class="pill">MongoDB</span>
+      <span class="pill">Tipo examen</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Chuleta rápida de memoria</h2>
+    <div class="grid grid-2">
+      <div class="mini">
+        <h3>Archivos y sistema de ficheros</h3>
+        <ul>
+          <li><strong>filesize()</strong> → tamaño en <span class="accent">bytes</span>.</li>
+          <li><strong>file_exists()</strong> → comprueba si existe.</li>
+          <li><strong>is_file()</strong> → comprueba si es fichero.</li>
+          <li><strong>is_dir()</strong> → comprueba si es directorio.</li>
+          <li><strong>is_readable()</strong> / <strong>is_writable()</strong> → permisos.</li>
+          <li><strong>fileatime()</strong> → último acceso.</li>
+          <li><strong>filemtime()</strong> → última modificación.</li>
+          <li><strong>mkdir()</strong> crea directorios, <strong>rmdir()</strong> los borra.</li>
+          <li><strong>copy()</strong>, <strong>rename()</strong>, <strong>unlink()</strong>.</li>
+          <li><strong>scandir()</strong> devuelve un array con el contenido del directorio.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Ficheros de texto</h3>
+        <ul>
+          <li><strong>fopen()</strong> abre un fichero y devuelve un manejador.</li>
+          <li>Modos clave: <strong>r</strong> leer, <strong>w</strong> escribir borrando, <strong>a</strong> añadir.</li>
+          <li><strong>file_get_contents()</strong> → lee todo y devuelve un <span class="accent">string</span>.</li>
+          <li><strong>readfile()</strong> → lee y manda la salida a pantalla.</li>
+          <li><strong>file()</strong> → devuelve un <span class="accent">array</span> con una línea por posición.</li>
+          <li><strong>fgets()</strong> → lee una línea.</li>
+          <li><strong>fread()</strong> → lee bytes.</li>
+          <li><strong>fwrite()</strong> / <strong>fputs()</strong> → escriben.</li>
+          <li><strong>fclose()</strong> → cierra el fichero.</li>
+          <li><strong>fflush()</strong> → vuelca al fichero lo que quede en el buffer.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Validación y seguridad</h3>
+        <ul>
+          <li><strong>preg_match()</strong> valida formatos con expresiones regulares.</li>
+          <li>Para DNI suele validarse el patrón con regex y luego la letra por cálculo.</li>
+          <li><strong>error_reporting()</strong> configura qué errores se muestran.</li>
+          <li>En un <strong>&lt;select multiple&gt;</strong> los datos llegan como <span class="accent">array</span>.</li>
+          <li><strong>setcookie()</strong> define nombre, valor, expiración, ruta, dominio… pero no el tipo de dato.</li>
+          <li>Las cookies guardan texto.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Excepciones en PHP</h3>
+        <ul>
+          <li><strong>try</strong> → intenta ejecutar.</li>
+          <li><strong>catch</strong> → captura la excepción.</li>
+          <li><strong>finally</strong> → opcional, se ejecuta siempre.</li>
+        </ul>
+        <pre>try {
+  // código
+} catch (Exception $e) {
+  // error
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. XML y JSON</h2>
+    <div class="grid grid-2">
+      <div class="mini">
+        <h3>XML con SimpleXML</h3>
+        <ul>
+          <li><strong>simplexml_load_file()</strong> carga XML desde fichero.</li>
+          <li>Etiquetas repetidas se recorren con <strong>foreach($xml->etiqueta as $nodo)</strong>.</li>
+          <li>Un atributo se lee como <strong>$nodo['id']</strong>.</li>
+          <li>Una subetiqueta se lee como <strong>$nodo->nombre</strong>.</li>
+          <li><strong>addChild()</strong>, <strong>addAttribute()</strong>, <strong>asXML()</strong> para crear XML.</li>
+        </ul>
+        <pre>foreach($xml->libro as $libro) {
+  echo $libro->titulo;
+}</pre>
+      </div>
+      <div class="mini">
+        <h3>JSON en PHP</h3>
+        <ul>
+          <li><strong>json_encode()</strong> → PHP a JSON.</li>
+          <li><strong>json_decode($json)</strong> → devuelve un <span class="accent">objeto</span>.</li>
+          <li><strong>json_decode($json, true)</strong> → devuelve un <span class="accent">array asociativo</span>.</li>
+          <li><strong>file_put_contents()</strong> puede guardar el JSON en un archivo.</li>
+        </ul>
+        <pre>$json = file_get_contents("curso.json");
+$datos = json_decode($json, true);</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Bases de datos relacionales con PDO</h2>
+    <div class="grid grid-2">
+      <div class="mini">
+        <h3>Conexión y consultas</h3>
+        <ul>
+          <li><strong>new PDO(...)</strong> crea la conexión.</li>
+          <li><strong>PDOException</strong> captura errores de conexión.</li>
+          <li><strong>query()</strong> → para SELECT o consultas que devuelven datos, como <strong>SHOW TABLES</strong>.</li>
+          <li><strong>exec()</strong> → para INSERT, UPDATE, DELETE.</li>
+          <li><strong>prepare()</strong> → crea una sentencia preparada.</li>
+          <li><strong>execute()</strong> → ejecuta la sentencia preparada.</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>Seguridad y transacciones</h3>
+        <ul>
+          <li>Usa consultas preparadas para evitar inyección SQL.</li>
+          <li><strong>password_hash()</strong> guarda contraseñas cifradas.</li>
+          <li><strong>password_verify()</strong> compara contraseña original con hash.</li>
+          <li><strong>beginTransaction()</strong> empieza transacción.</li>
+          <li><strong>commit()</strong> confirma.</li>
+          <li><strong>rollBack()</strong> deshace.</li>
+        </ul>
+        <pre>$stmt = $pdo->prepare($sql);
+$stmt->execute();</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. MongoDB · Lo más preguntable</h2>
+    <div class="grid grid-2">
+      <div class="mini">
+        <h3>Mongo shell</h3>
+        <ul>
+          <li><strong>find()</strong> → consultar.</li>
+          <li><strong>$gt</strong> → mayor que.</li>
+          <li><strong>$lt</strong> → menor que.</li>
+          <li><strong>$or</strong> → una condición u otra.</li>
+          <li><strong>insertOne()</strong> → inserta un documento.</li>
+          <li><strong>updateOne()</strong> → modifica un documento.</li>
+          <li><strong>deleteOne()</strong> → borra un documento.</li>
+        </ul>
+        <pre>db.usuarios.find({ edad: { $gt: 18 } })
+
+db.usuarios.find({
+  $or: [
+    { ciudad: "Valencia" },
+    { ciudad: "Madrid" }
+  ]
+})</pre>
+      </div>
+      <div class="mini">
+        <h3>MongoDB en PHP</h3>
+        <ul>
+          <li><strong>Manager</strong> → conexión.</li>
+          <li><strong>Query</strong> → consultas.</li>
+          <li><strong>BulkWrite</strong> → insertar, modificar y borrar.</li>
+          <li>En <strong>BulkWrite</strong> el método es <strong>insert()</strong>, no <strong>insertOne()</strong>.</li>
+          <li><strong>update(..., ['multi' => true])</strong> modifica todos los documentos que cumplan la condición.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert"><strong>Muy importante:</strong> no mezcles comandos del shell de MongoDB con métodos del driver PHP. En shell: <strong>insertOne()</strong>. En PHP con <strong>BulkWrite</strong>: <strong>insert()</strong>.</div>
+  </section>
+
+  <section class="card">
+    <h2>5. Batería tipo test autocorregible</h2>
+    <p class="small">Marca una opción y pulsa <strong>Comprobar</strong>. Si fallas, te dirá cuál era la correcta. Al final puedes calcular la nota.</p>
+
+    <div id="quiz"></div>
+  </section>
+
+  <section class="score">
+    <strong>Resultado final</strong>
+    <a class="toplink" href="#top">Subir</a>
+    <div id="finalScore" style="margin-top:8px">Has respondido <span id="answered">0</span> de <span id="total">0</span>. Aciertos: <span id="correct">0</span>.</div>
+    <div style="margin-top:10px">
+      <button onclick="calcularNota()">Calcular nota</button>
+      <button class="secondary" onclick="reiniciarTest()">Reiniciar</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const preguntas = [
+  {
+    enunciado: 'Tenemos un fichero XML ya cargado en $xml con simplexml_load_file. ¿Cómo sería el bucle correcto para leer cada libro?',
+    opciones: ['foreach($xml->libro as $libro)', 'foreach($xml->[libro] as $libro)', 'foreach($xml->libros as $libro)'],
+    correcta: 0,
+    explicacion: 'Con SimpleXML, una etiqueta repetida se recorre como $xml->libro.'
+  },
+  {
+    enunciado: '¿Qué estructura de control se utiliza para capturar y manejar excepciones en PHP?',
+    opciones: ['finally', 'try', 'catch'],
+    correcta: 1,
+    explicacion: 'La estructura empieza con try; catch captura la excepción.'
+  },
+  {
+    enunciado: '¿En qué unidad devuelve filesize() el tamaño de un fichero?',
+    opciones: ['kilobytes', 'gigabytes', 'bytes'],
+    correcta: 2,
+    explicacion: 'filesize() devuelve el tamaño en bytes.'
+  },
+  {
+    enunciado: '¿Qué función de PHP se usa para validar un DNI mediante expresiones regulares?',
+    opciones: ['preg_match()', 'validate_dni()', 'check_dni()'],
+    correcta: 0,
+    explicacion: 'preg_match() es la función de expresiones regulares en PHP.'
+  },
+  {
+    enunciado: '¿Qué característica de una cookie no puede definirse con setcookie()?',
+    opciones: ['El tiempo de expiración', 'El tipo de dato', 'El nombre'],
+    correcta: 1,
+    explicacion: 'Las cookies guardan texto; no puedes definir un tipo de dato propio.'
+  },
+  {
+    enunciado: '¿Qué hace $objeto->update($filtro, $cambio, [\'multi\'=>true]) si $objeto es BulkWrite?',
+    opciones: ['Modificar todos los elementos de una colección que cumplan una condición', 'Preparar una modificación que afectará al primer elemento que cumpla una colección', 'Preparar una modificación que afectará al primer elemento que cumpla una condición'],
+    correcta: 0,
+    explicacion: 'multi => true indica que modificará todos los documentos que cumplan el filtro.'
+  },
+  {
+    enunciado: '¿Para qué sirve fflush()?',
+    opciones: ['Para volcar al fichero lo que quede en el buffer', 'Para leer los datos de un fichero', 'Para cerrar el acceso a un fichero'],
+    correcta: 0,
+    explicacion: 'fflush() fuerza la escritura en disco de lo pendiente en el buffer.'
+  },
+  {
+    enunciado: 'Si tenemos en $sql la sentencia SHOW TABLES y la conexión es $pdo, ¿cómo la ejecutamos?',
+    opciones: ['$pdo->query($sql)', '$pdo->exec($sql)', '$pdo->select($sql)'],
+    correcta: 0,
+    explicacion: 'SHOW TABLES devuelve datos, por eso se usa query().' 
+  },
+  {
+    enunciado: '¿Para qué sirve el método prepare de PDO?',
+    opciones: ['Para crear una sentencia preparada', 'Para ejecutar una sentencia preparada', 'Para ejecutar una instrucción'],
+    correcta: 0,
+    explicacion: 'prepare() prepara; execute() ejecuta.'
+  },
+  {
+    enunciado: '¿Qué devuelve json_decode($json) si solo le pasamos el contenido JSON?',
+    opciones: ['Un array asociativo', 'Un array de objetos', 'Un objeto con una lista de objetos'],
+    correcta: 2,
+    explicacion: 'Sin el segundo parámetro true, json_decode devuelve un objeto.'
+  },
+  {
+    enunciado: '¿Qué función se usa para configurar el tipo de errores que se desean mostrar?',
+    opciones: ['error_exception()', 'set_error()', 'error_reporting()'],
+    correcta: 2,
+    explicacion: 'error_reporting() controla qué errores se muestran.'
+  },
+  {
+    enunciado: '¿Qué función devuelve la fecha y hora del último acceso a un fichero?',
+    opciones: ['filetime', 'fileatime()', 'filemtime()'],
+    correcta: 1,
+    explicacion: 'fileatime() corresponde al último acceso; filemtime() a la última modificación.'
+  },
+  {
+    enunciado: 'Si en un formulario hay un select con multiple activado, ¿cómo se reciben los datos?',
+    opciones: ['Como un objeto', 'Como un array', 'Como un número'],
+    correcta: 1,
+    explicacion: 'Un select multiple se recibe como array.'
+  },
+  {
+    enunciado: '¿Qué método de BulkWrite inserta un elemento nuevo en una colección MongoDB desde PHP?',
+    opciones: ['insertMany', 'insert', 'insertOne'],
+    correcta: 1,
+    explicacion: 'En PHP con BulkWrite se usa insert(); insertOne es del shell.'
+  },
+  {
+    enunciado: '¿Para qué sirve rollBack() en PDO?',
+    opciones: ['Para empezar una transacción', 'Para deshacer una transacción', 'Para finalizar una transacción'],
+    correcta: 1,
+    explicacion: 'rollBack() deshace los cambios de la transacción.'
+  },
+  {
+    enunciado: '¿Qué función permite leer todo el contenido de un fichero y devolverlo como cadena?',
+    opciones: ['readfile()', 'file_get_contents()', 'fread()'],
+    correcta: 1,
+    explicacion: 'file_get_contents() devuelve todo el fichero en forma de string.'
+  },
+  {
+    enunciado: '¿Qué función convierte un array de PHP a formato JSON?',
+    opciones: ['json_decode()', 'json_encode()', 'encode_json()'],
+    correcta: 1,
+    explicacion: 'json_encode() convierte estructuras PHP a JSON.'
+  },
+  {
+    enunciado: '¿Qué función permite leer un fichero línea a línea?',
+    opciones: ['fgets()', 'fread()', 'file_get_contents()'],
+    correcta: 0,
+    explicacion: 'fgets() lee una línea por llamada.'
+  },
+  {
+    enunciado: '¿Qué función se utiliza para escribir en un fichero en PHP?',
+    opciones: ['fwrite()', 'writefile()', 'file_write()'],
+    correcta: 0,
+    explicacion: 'La función correcta es fwrite() (o fputs()).'
+  },
+  {
+    enunciado: '¿Qué función se utiliza para cerrar un fichero en PHP?',
+    opciones: ['fclose()', 'closefile()', 'endfile()'],
+    correcta: 0,
+    explicacion: 'fclose() cierra el manejador abierto con fopen().' 
+  },
+  {
+    enunciado: 'En MongoDB, ¿qué operador indica “mayor que”?',
+    opciones: ['$lt', '$gt', '$or'],
+    correcta: 1,
+    explicacion: '$gt significa greater than, mayor que.'
+  },
+  {
+    enunciado: 'En MongoDB, ¿qué operador indica “menor que”?',
+    opciones: ['$gt', '$lt', '$or'],
+    correcta: 1,
+    explicacion: '$lt significa less than, menor que.'
+  },
+  {
+    enunciado: '¿Qué operador se usa en MongoDB para combinar varias condiciones con “O”?',
+    opciones: ['$and', '$or', '$gt'],
+    correcta: 1,
+    explicacion: '$or permite cumplir una condición u otra.'
+  },
+  {
+    enunciado: '¿Qué método de MongoDB se usa para modificar un solo documento?',
+    opciones: ['updateMany()', 'updateOne()', 'modify()'],
+    correcta: 1,
+    explicacion: 'updateOne() modifica un único documento.'
+  },
+  {
+    enunciado: '¿Qué método se usa para eliminar un único documento en MongoDB?',
+    opciones: ['deleteMany()', 'remove()', 'deleteOne()'],
+    correcta: 2,
+    explicacion: 'deleteOne() elimina un solo documento.'
+  }
+];
+
+const quiz = document.getElementById('quiz');
+const totalEl = document.getElementById('total');
+const answeredEl = document.getElementById('answered');
+const correctEl = document.getElementById('correct');
+
+totalEl.textContent = preguntas.length;
+
+function renderQuiz(){
+  quiz.innerHTML = '';
+  preguntas.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'q';
+    div.innerHTML = `
+      <h3>${i+1}. ${p.enunciado}</h3>
+      <div class="options" id="opts-${i}">
+        ${p.opciones.map((op, idx) => `
+          <label>
+            <input type="radio" name="q${i}" value="${idx}"> ${String.fromCharCode(97+idx)}. ${op}
+          </label>
+        `).join('')}
+      </div>
+      <button onclick="comprobar(${i})">Comprobar</button>
+      <div class="result" id="res-${i}"></div>
+    `;
+    quiz.appendChild(div);
+  });
+}
+
+function estado(){
+  let answered = 0;
+  let correct = 0;
+  preguntas.forEach((p, i) => {
+    if (typeof p.usuario !== 'undefined') {
+      answered++;
+      if (p.usuario === p.correcta) correct++;
+    }
+  });
+  answeredEl.textContent = answered;
+  correctEl.textContent = correct;
+}
+
+function comprobar(i){
+  const selected = document.querySelector(`input[name="q${i}"]:checked`);
+  const res = document.getElementById(`res-${i}`);
+  if(!selected){
+    res.style.display = 'block';
+    res.className = 'result bad';
+    res.textContent = 'Marca una opción antes de comprobar.';
+    return;
+  }
+  const valor = Number(selected.value);
+  preguntas[i].usuario = valor;
+  if(valor === preguntas[i].correcta){
+    res.style.display = 'block';
+    res.className = 'result ok';
+    res.innerHTML = `<strong>Correcta.</strong> ${preguntas[i].explicacion}`;
+  } else {
+    res.style.display = 'block';
+    res.className = 'result bad';
+    res.innerHTML = `<strong>Incorrecta.</strong> La correcta es <strong>${String.fromCharCode(97+preguntas[i].correcta)}</strong>. ${preguntas[i].explicacion}`;
+  }
+  estado();
+}
+
+function calcularNota(){
+  let answered = 0;
+  let correct = 0;
+  preguntas.forEach(p => {
+    if(typeof p.usuario !== 'undefined'){
+      answered++;
+      if(p.usuario === p.correcta) correct++;
+    }
+  });
+  const score = answered ? ((correct / preguntas.length) * 10).toFixed(2) : '0.00';
+  const faltan = preguntas.length - answered;
+  let msg = `Has acertado ${correct} de ${preguntas.length}. Nota sobre 10: ${score}.`;
+  if(faltan > 0) msg += ` Te faltan ${faltan} preguntas por responder.`;
+  alert(msg);
+}
+
+function reiniciarTest(){
+  preguntas.forEach(p => delete p.usuario);
+  renderQuiz();
+  estado();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+renderQuiz();
+estado();
+</script>
+</body>
+</html>

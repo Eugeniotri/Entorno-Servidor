@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica MongoDB para móvil</title>
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            --accent-2: #1d4ed8;
+            --ok: #065f46;
+            --ok-bg: #ecfdf5;
+            --hint-bg: #eff6ff;
+            --border: #dbe3f0;
+            --code-bg: #0f172a;
+            --code-text: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+        .hero,
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 0.85rem;
+            margin: 4px 6px 0 0;
+        }
+
+        .seed pre,
+        .solution pre,
+        .cheat pre {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 12px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-size: 0.95rem;
+        }
+
+        .question {
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+            margin-top: 16px;
+        }
+
+        .q-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .level {
+            font-size: 0.82rem;
+            font-weight: bold;
+            padding: 6px 10px;
+            border-radius: 999px;
+            color: white;
+        }
+
+        .facil {
+            background: #16a34a;
+        }
+
+        .medio {
+            background: #d97706;
+        }
+
+        .dificil {
+            background: #dc2626;
+        }
+
+        .task {
+            font-size: 1rem;
+            margin: 8px 0 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 96px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.98rem;
+            resize: vertical;
+            background: #fff;
+            color: var(--text);
+        }
+
+        details {
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 12px;
+            font-weight: bold;
+            background: #f8fafc;
+        }
+
+        .hint,
+        .solution,
+        .notes {
+            padding: 12px;
+        }
+
+        .hint {
+            background: var(--hint-bg);
+        }
+
+        .solution {
+            background: var(--ok-bg);
+            color: var(--ok);
+        }
+
+        .notes ul {
+            margin: 8px 0 0 18px;
+            padding: 0;
+        }
+
+        .checklist label {
+            display: block;
+            margin: 8px 0;
+        }
+
+        .footer-note {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .top-btn {
+            position: sticky;
+            bottom: 12px;
+            width: 100%;
+            text-align: right;
+            padding-top: 8px;
+        }
+
+        .top-btn a {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 999px;
+            font-weight: bold;
+        }
+
+        .top-btn a:hover {
+            background: var(--accent-2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap" id="top">
+        <section class="hero">
+            <h1>Práctica MongoDB para móvil</h1>
+            <p class="sub">Hecho para que repases escribiendo tú mismo las consultas. Empieza por las fáciles y avanza
+                hasta las más completas.</p>
+            <div>
+                <span class="pill">find()</span>
+                <span class="pill">$gt</span>
+                <span class="pill">$lt</span>
+                <span class="pill">$or</span>
+                <span class="pill">insertOne()</span>
+                <span class="pill">updateOne()</span>
+                <span class="pill">deleteOne()</span>
+            </div>
+        </section>
+
+        <section class="card seed">
+            <h2>Datos base para practicar</h2>
+            <p>Usa primero este bloque en la shell de MongoDB para tener una colección de prueba.</p>
+            <pre>use academia
+
+db.usuarios.deleteMany({})
+
+db.usuarios.insertMany([
+  { nombre: "Ana", edad: 19, ciudad: "Valencia", nota: 7 },
+  { nombre: "Luis", edad: 25, ciudad: "Madrid", nota: 5 },
+  { nombre: "Marta", edad: 30, ciudad: "Sevilla", nota: 9 },
+  { nombre: "Pedro", edad: 17, ciudad: "Valencia", nota: 4 },
+  { nombre: "Lucia", edad: 22, ciudad: "Bilbao", nota: 8 },
+  { nombre: "Carlos", edad: 28, ciudad: "Madrid", nota: 6 },
+  { nombre: "Elena", edad: 20, ciudad: "Malaga", nota: 3 }
+])</pre>
+            <p class="footer-note">Consejo: intenta resolver cada ejercicio sin mirar la pista. Usa la solución solo
+                para corregirte.</p>
+        </section>
+
+        <section class="card">
+            <h2>Cómo usar esta práctica</h2>
+            <div class="checklist">
+                <label><input type="checkbox"> Leo el enunciado.</label>
+                <label><input type="checkbox"> Escribo mi consulta en el cuadro.</label>
+                <label><input type="checkbox"> Intento resolverlo sin ayuda.</label>
+                <label><input type="checkbox"> Si fallo, miro la pista.</label>
+                <label><input type="checkbox"> Comparo con la solución.</label>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Bloque 1 · Fácil · find()</h2>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>1. Mostrar todos los usuarios</h3>
+                    <span class="level facil">Fácil</span>
+                </div>
+                <p class="task">Escribe una consulta para mostrar todos los documentos de la colección
+                    <strong>usuarios</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Usa <strong>find()</strong> sin filtros.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find()</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>2. Buscar solo a Ana</h3>
+                    <span class="level facil">Fácil</span>
+                </div>
+                <p class="task">Muestra el documento cuyo nombre sea <strong>Ana</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Dentro de <strong>find()</strong> pon un objeto con el campo y el valor exacto.
+                    </div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({ nombre: "Ana" })</pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Bloque 2 · find() con $gt</h2>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>3. Usuarios mayores de 18 años</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Busca los usuarios cuya edad sea <strong>mayor que 18</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">El operador para “mayor que” es <strong>$gt</strong>.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({ edad: { $gt: 18 } })</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>4. Usuarios con nota mayor que 6</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Busca los usuarios con <strong>nota mayor que 6</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Cambia el campo <strong>edad</strong> por <strong>nota</strong> y usa
+                        <strong>$gt</strong>.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({ nota: { $gt: 6 } })</pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Bloque 3 · find() con $lt</h2>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>5. Usuarios menores de 25 años</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Busca los usuarios cuya edad sea <strong>menor que 25</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">El operador para “menor que” es <strong>$lt</strong>.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({ edad: { $lt: 25 } })</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>6. Usuarios con nota menor que 5</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Busca los usuarios con <strong>nota menor que 5</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Usa <strong>find()</strong> con el campo <strong>nota</strong> y
+                        <strong>$lt</strong>.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({ nota: { $lt: 5 } })</pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Bloque 4 · find() con $gt y $lt juntos</h2>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>7. Edad entre 18 y 30</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Busca los usuarios con edad <strong>mayor que 18 y menor que 30</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Puedes usar <strong>$gt</strong> y <strong>$lt</strong> dentro del mismo campo.
+                    </div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({ edad: { $gt: 18, $lt: 30 } })</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>8. Nota entre 4 y 8</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Busca los usuarios con <strong>nota mayor que 4 y menor que 8</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Usa ambos operadores dentro de <strong>nota</strong>.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({ nota: { $gt: 4, $lt: 8 } })</pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Bloque 5 · find() con $or</h2>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>9. Usuarios de Valencia o Madrid</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Busca los usuarios que sean de <strong>Valencia o Madrid</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Usa <strong>$or</strong> con un array de condiciones.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({
+  $or: [
+    { ciudad: "Valencia" },
+    { ciudad: "Madrid" }
+  ]
+})</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>10. Nota menor que 5 o edad mayor que 27</h3>
+                    <span class="level dificil">Difícil</span>
+                </div>
+                <p class="task">Haz una consulta con <strong>$or</strong> para obtener usuarios con <strong>nota menor
+                        que 5</strong> o <strong>edad mayor que 27</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Dentro de cada parte del <strong>$or</strong> puede ir otro operador como
+                        <strong>$lt</strong> o <strong>$gt</strong>.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({
+  $or: [
+    { nota: { $lt: 5 } },
+    { edad: { $gt: 27 } }
+  ]
+})</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>11. Madrid o Bilbao, y además edad mayor que 20</h3>
+                    <span class="level dificil">Difícil</span>
+                </div>
+                <p class="task">Busca usuarios de <strong>Madrid o Bilbao</strong> y además con <strong>edad mayor que
+                        20</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Pon el <strong>$or</strong> y además otro filtro fuera para la edad.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.find({
+  $or: [
+    { ciudad: "Madrid" },
+    { ciudad: "Bilbao" }
+  ],
+  edad: { $gt: 20 }
+})</pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Bloque 6 · insertOne(), updateOne(), deleteOne()</h2>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>12. Insertar un usuario nuevo</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Inserta este usuario: <strong>Raul, 24 años, Granada, nota 6</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Usa <strong>insertOne()</strong> con un documento entre llaves.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.insertOne({
+  nombre: "Raul",
+  edad: 24,
+  ciudad: "Granada",
+  nota: 6
+})</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>13. Cambiar la nota de Luis a 7</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Actualiza a <strong>Luis</strong> para que su nota pase a ser <strong>7</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Usa <strong>updateOne()</strong> y dentro <strong>$set</strong>.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.updateOne(
+  { nombre: "Luis" },
+  { $set: { nota: 7 } }
+)</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>14. Cambiar dos campos de Elena</h3>
+                    <span class="level dificil">Difícil</span>
+                </div>
+                <p class="task">Haz una sola actualización para cambiar a <strong>Elena</strong>: nota 5 y ciudad
+                    Granada.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Dentro de <strong>$set</strong> puedes cambiar varios campos a la vez.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.updateOne(
+  { nombre: "Elena" },
+  { $set: { nota: 5, ciudad: "Granada" } }
+)</pre>
+                    </div>
+                </details>
+            </div>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>15. Borrar a Pedro</h3>
+                    <span class="level medio">Medio</span>
+                </div>
+                <p class="task">Elimina el documento del usuario cuyo nombre sea <strong>Pedro</strong>.</p>
+                <textarea placeholder="Escribe aquí tu consulta..."></textarea>
+                <details>
+                    <summary>Ver pista</summary>
+                    <div class="hint">Usa <strong>deleteOne()</strong> con una condición sencilla.</div>
+                </details>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.deleteOne({ nombre: "Pedro" })</pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Bloque 7 · Reto final centrado en examen</h2>
+
+            <div class="question">
+                <div class="q-header">
+                    <h3>16. Reto completo</h3>
+                    <span class="level dificil">Difícil</span>
+                </div>
+                <p class="task">Sin mirar la solución, haz estas 5 operaciones:</p>
+                <div class="notes">
+                    <ul>
+                        <li>Insertar a <strong>Sara</strong>, 26 años, Valencia, nota 8.</li>
+                        <li>Buscar usuarios con edad mayor que 20.</li>
+                        <li>Buscar usuarios con edad menor que 30.</li>
+                        <li>Buscar usuarios de Valencia o Madrid.</li>
+                        <li>Actualizar a Sara para cambiar su nota a 9 y luego borrarla.</li>
+                    </ul>
+                </div>
+                <textarea placeholder="Escribe aquí tus 5 consultas..."></textarea>
+                <details>
+                    <summary>Ver solución</summary>
+                    <div class="solution">
+                        <pre>db.usuarios.insertOne({
+  nombre: "Sara",
+  edad: 26,
+  ciudad: "Valencia",
+  nota: 8
+})
+
+db.usuarios.find({ edad: { $gt: 20 } })
+
+db.usuarios.find({ edad: { $lt: 30 } })
+
+db.usuarios.find({
+  $or: [
+    { ciudad: "Valencia" },
+    { ciudad: "Madrid" }
+  ]
+})
+
+db.usuarios.updateOne(
+  { nombre: "Sara" },
+  { $set: { nota: 9 } }
+)
+
+db.usuarios.deleteOne({ nombre: "Sara" })</pre>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="card cheat">
+            <h2>Chuleta final rápida</h2>
+            <pre>db.usuarios.find()
+
+db.usuarios.find({ nombre: "Ana" })
+
+db.usuarios.find({ edad: { $gt: 18 } })
+
+db.usuarios.find({ edad: { $lt: 25 } })
+
+db.usuarios.find({ edad: { $gt: 18, $lt: 30 } })
+
+db.usuarios.find({
+  $or: [
+    { ciudad: "Valencia" },
+    { ciudad: "Madrid" }
+  ]
+})
+
+db.usuarios.insertOne({ nombre: "Raul", edad: 24, ciudad: "Granada", nota: 6 })
+
+db.usuarios.updateOne(
+  { nombre: "Luis" },
+  { $set: { nota: 7 } }
+)
+
+db.usuarios.deleteOne({ nombre: "Pedro" })</pre>
+            <p class="footer-note">Recuerda: <strong>$gt</strong> = mayor que, <strong>$lt</strong> = menor que,
+                <strong>$or</strong> = una condición u otra, <strong>$set</strong> = modificar campos.</p>
+        </section>
+
+        <div class="top-btn">
+            <a href="#top">Subir</a>
+        </div>
+    </div>
+</body>
+
+</html>

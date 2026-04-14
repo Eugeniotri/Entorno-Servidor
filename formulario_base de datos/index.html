@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form actividad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Formulario actividad </h1>
+    </header>
+    <main>
+        <form action="procesar.php" method="POST" id="form_inscripciones">
+
+            <label for="nombre_completo">Nombre completo: </label>
+            <input id="nombre_completo" type="text" name="nombre_completo" required minlength="3">
+            <p class="mensaje-error" id="error_nombre"></p>
+
+            <label for="email">Email: </label>
+            <input id="email" name="email" type="email" placeholder="e.g.usuario@dominio.com" required>
+            <p class="mensaje-error" id="error_email"></p>
+
+            <label for="telefono">Teléfono: </label>
+            <input id="telefono" name="telefono" type="text" inputmode="numeric" pattern="[0-9]{9,15}">
+            <p class="mensaje-error" id="error_telefono"></p>
+
+            <label for="fecha_nacimiento">Fecha nacimiento: </label>
+            <input id="fecha_nacimiento" name="fecha_nacimiento" type="date" required>
+            <p class="mensaje-error" id="error_fecha_nacimiento"></p>
+
+            <fieldset>
+                <legend>Selección de género</legend>
+                <input id="genero_masc" name="genero" type="radio" value="Masculino" required>
+                <label for="genero_masc">Masculino</label>
+                <input id="genero_fem" name="genero" type="radio" value="Femenino">
+                <label for="genero_fem">Femenino</label>
+                <input id="genero_otro" name="genero" type="radio" value="Otro">
+                <label for="genero_otro">Otro</label>
+
+            </fieldset>
+            <p class="mensaje-error" id="error_genero"></p>
+
+            <label for="pais">País</label>
+            <select id="pais" name="pais" required>
+                <option value="" selected disabled>Selecciona un país</option>
+                <option value="España">España</option>
+                <option value="Francia">Francia</option>
+                <option value="Italia">Italia</option>
+            </select>
+            <p class="mensaje-error" id="error_pais"></p>
+
+            <input type="checkbox" id="terminos" name="terminos" value="aceptar" required>
+            <label for="terminos">Acepto términos y condiciones</label>
+            <p class="mensaje-error" id="error_terminos"></p>
+
+            <button id="btnEnviar" type="submit">Enviar</button>
+        </form>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
