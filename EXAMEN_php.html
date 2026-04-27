@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica examen PHP PDO con validaciones</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 18px;
+            color: #222;
+        }
+        header, section {
+            max-width: 1100px;
+            margin: 0 auto 22px auto;
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 { margin-top: 0; }
+        .hint {
+            background: #eef2ff;
+            border-left: 5px solid #4f46e5;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+        .question {
+            margin-bottom: 18px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: Consolas, monospace;
+        }
+        textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            margin: 5px 5px 5px 0;
+        }
+        button:hover { background: #1d4ed8; }
+        .secondary { background: #555; }
+        .secondary:hover { background: #333; }
+        .danger { background: #b91c1c; }
+        .danger:hover { background: #991b1b; }
+        .feedback {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .ok { color: #15803d; }
+        .bad { color: #b91c1c; }
+        .score {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+        code { font-family: Consolas, monospace; }
+        .solution {
+            display: none;
+            margin-top: 10px;
+            border-left: 5px solid #15803d;
+            background: #f0fdf4;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .small { font-size: 14px; color: #555; }
+        .nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .nav a {
+            text-decoration: none;
+            background: #e5e7eb;
+            color: #111827;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .pill {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #e0f2fe;
+            border-radius: 999px;
+            font-size: 13px;
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Práctica examen PHP + PDO + validaciones</h1>
+    <p>Completa los huecos y pulsa <strong>Comprobar</strong>. Puedes ver la solución cuando quieras.</p>
+    <p><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">PDO</span><span class="pill">Validaciones PHP</span></p>
+    <div class="nav">
+        <a href="#html">HTML</a>
+        <a href="#pdo">PDO</a>
+        <a href="#validaciones">Validaciones</a>
+        <a href="#insert-final">Insertar completo</a>
+        <a href="#css">CSS</a>
+    </div>
+</header>
+
+<section>
+    <h2>Base de datos de referencia</h2>
+    <p>Para este examen imaginamos esta tabla:</p>
+<pre><code>CREATE DATABASE tienda;
+USE tienda;
+
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(150) NOT NULL,
+    email VARCHAR(120) NOT NULL,
+    edad INT NOT NULL,
+    genero VARCHAR(20) NOT NULL,
+    aficiones VARCHAR(200),
+    pais VARCHAR(80) NOT NULL
+);</code></pre>
+</section>
+
+<section id="html">
+    <h2>1. Ejercicio HTML</h2>
+    <div class="hint">Recuerda: el atributo <code>name</code> del HTML debe coincidir con <code>$_POST['...']</code> en PHP.</div>
+
+    <div class="question" data-answer="es">
+        <label>1. Idioma del documento: &lt;html lang="___"&gt;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="styles.css">
+        <label>2. Archivo CSS: &lt;link rel="stylesheet" href="___"&gt;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="procesar.php">
+        <label>3. Action del formulario: &lt;form action="___" method="POST"&gt;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="POST">
+        <label>4. Method del formulario para enviar datos al servidor</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="email">
+        <label>5. Tipo de input para el correo: &lt;input type="___" name="email"&gt;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="number">
+        <label>6. Tipo de input para edad: &lt;input type="___" name="edad"&gt;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="genero">
+        <label>7. Nombre que deben compartir los radio button de género</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="aficiones[]">
+        <label>8. Name correcto para varios checkbox de aficiones</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <button onclick="checkSection(this)">Comprobar HTML</button>
+    <button class="secondary" onclick="showSolution('sol-html')">Ver solución HTML</button>
+    <div class="score"></div>
+    <div id="sol-html" class="solution">
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Registro de cliente&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class="container"&gt;
+    &lt;h1&gt;Registro de cliente&lt;/h1&gt;
+
+    &lt;form action="procesar.php" method="POST"&gt;
+        &lt;label for="nombre"&gt;Nombre:&lt;/label&gt;
+        &lt;input type="text" name="nombre" id="nombre" required&gt;
+
+        &lt;label for="apellidos"&gt;Apellidos:&lt;/label&gt;
+        &lt;input type="text" name="apellidos" id="apellidos" required&gt;
+
+        &lt;label for="email"&gt;Email:&lt;/label&gt;
+        &lt;input type="email" name="email" id="email" required&gt;
+
+        &lt;label for="edad"&gt;Edad:&lt;/label&gt;
+        &lt;input type="number" name="edad" id="edad" required&gt;
+
+        &lt;p&gt;Género:&lt;/p&gt;
+        &lt;input type="radio" name="genero" value="hombre" required&gt; Hombre
+        &lt;input type="radio" name="genero" value="mujer"&gt; Mujer
+
+        &lt;p&gt;Aficiones:&lt;/p&gt;
+        &lt;input type="checkbox" name="aficiones[]" value="deporte"&gt; Deporte
+        &lt;input type="checkbox" name="aficiones[]" value="musica"&gt; Música
+        &lt;input type="checkbox" name="aficiones[]" value="lectura"&gt; Lectura
+
+        &lt;label for="pais"&gt;País:&lt;/label&gt;
+        &lt;select name="pais" id="pais" required&gt;
+            &lt;option value=""&gt;Selecciona un país&lt;/option&gt;
+            &lt;option value="España"&gt;España&lt;/option&gt;
+            &lt;option value="Francia"&gt;Francia&lt;/option&gt;
+            &lt;option value="Italia"&gt;Italia&lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;input type="submit" value="Registrar"&gt;
+    &lt;/form&gt;
+&lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+</section>
+
+<section id="pdo">
+    <h2>2. Ejercicio PDO</h2>
+
+    <div class="question" data-answer="localhost">
+        <label>1. Host habitual en local: $host = "___";</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="root">
+        <label>2. Usuario habitual en XAMPP: $user = "___";</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="PDO::ERRMODE_EXCEPTION">
+        <label>3. Modo de errores: $pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, ___);</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="PDOException">
+        <label>4. Tipo de excepción en el catch: catch (___ $e)</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="prepare">
+        <label>5. Método para preparar la consulta: $stmt = $pdo-&gt;___($sql);</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="execute">
+        <label>6. Método para ejecutar la consulta preparada: $stmt-&gt;___([...]);</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <button onclick="checkSection(this)">Comprobar PDO</button>
+    <button class="secondary" onclick="showSolution('sol-pdo')">Ver solución PDO</button>
+    <div class="score"></div>
+    <div id="sol-pdo" class="solution">
+<pre><code>$host = "localhost";
+$dbname = "tienda";
+$user = "root";
+$password = "";
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $password);
+    $pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Error de conexión: " . $e-&gt;getMessage());
+}</code></pre>
+    </div>
+</section>
+
+<section id="validaciones">
+    <h2>3. Ejercicios de validaciones PHP</h2>
+    <div class="hint">Esta parte es la más importante: antes de insertar en la base de datos, hay que validar.</div>
+
+    <div class="question" data-answer="empty($nombre)">
+        <label>1. Comprueba si el nombre está vacío: if (___) { echo "Nombre obligatorio"; }</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="empty($nombre) || empty($email) || empty($edad)">
+        <label>2. Validación de varios campos obligatorios</label>
+        <textarea placeholder="Escribe solo la condición del if"></textarea>
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="FILTER_VALIDATE_EMAIL">
+        <label>3. Completa: filter_var($email, ___)</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="!filter_var($email, FILTER_VALIDATE_EMAIL)">
+        <label>4. Condición completa para detectar email incorrecto</label>
+        <textarea placeholder="Escribe solo la condición del if"></textarea>
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="$edad < 18 || $edad > 100">
+        <label>5. Condición para edad menor de 18 o mayor de 100</label>
+        <textarea placeholder="Escribe solo la condición del if"></textarea>
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/', $nombre)">
+        <label>6. Validar que el nombre solo tenga letras y espacios</label>
+        <textarea placeholder="Escribe la llamada preg_match completa"></textarea>
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/', $nombre)">
+        <label>7. Condición para detectar nombre incorrecto</label>
+        <textarea placeholder="Escribe solo la condición del if"></textarea>
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="isset($_POST['genero'])">
+        <label>8. Comprobar si se ha marcado un radio button llamado genero</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="isset($_POST['aficiones'])">
+        <label>9. Comprobar si se ha marcado algún checkbox de aficiones</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="implode(',', $_POST['aficiones'])">
+        <label>10. Convertir el array de aficiones en texto separado por comas</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <button onclick="checkSection(this)">Comprobar validaciones</button>
+    <button class="secondary" onclick="showSolution('sol-validaciones')">Ver solución validaciones</button>
+    <div class="score"></div>
+    <div id="sol-validaciones" class="solution">
+<pre><code>// Campos obligatorios
+if (empty($nombre) || empty($apellidos) || empty($email) || empty($edad) || empty($genero) || empty($pais)) {
+    echo "Todos los campos son obligatorios";
+    exit;
+}
+
+// Nombre y apellidos solo con letras y espacios
+if (!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/', $nombre)) {
+    echo "El nombre solo puede contener letras y espacios";
+    exit;
+}
+
+if (!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/', $apellidos)) {
+    echo "Los apellidos solo pueden contener letras y espacios";
+    exit;
+}
+
+// Email válido
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo "Email incorrecto";
+    exit;
+}
+
+// Edad válida
+if ($edad &lt; 18 || $edad &gt; 100) {
+    echo "Edad incorrecta";
+    exit;
+}
+
+// Radio button
+if (!isset($_POST['genero'])) {
+    echo "Debes seleccionar un género";
+    exit;
+}
+
+// Checkbox
+$aficiones = isset($_POST['aficiones']) ? implode(',', $_POST['aficiones']) : "";</code></pre>
+    </div>
+</section>
+
+<section id="insert-final">
+    <h2>4. Examen final: completar procesar.php con PDO y validaciones</h2>
+    <p>Rellena mentalmente este archivo. Después mira la solución completa.</p>
+<pre><code>&lt;?php
+
+$host = "__________";
+$dbname = "__________";
+$user = "__________";
+$password = "__________";
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $password);
+    $pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, __________);
+} catch (__________ $e) {
+    die("Error de conexión: " . $e-&gt;getMessage());
+}
+
+$nombre = $_POST['__________'];
+$apellidos = $_POST['__________'];
+$email = $_POST['__________'];
+$edad = $_POST['__________'];
+$pais = $_POST['__________'];
+
+$genero = isset($_POST['genero']) ? $_POST['genero'] : "";
+$aficiones = isset($_POST['aficiones']) ? __________(',', $_POST['aficiones']) : "";
+
+if (empty($nombre) || empty($apellidos) || empty($email) || empty($edad) || empty($genero) || empty($pais)) {
+    echo "Todos los campos son obligatorios";
+    exit;
+}
+
+if (!__________("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/", $nombre)) {
+    echo "Nombre incorrecto";
+    exit;
+}
+
+if (!__________($email, FILTER_VALIDATE_EMAIL)) {
+    echo "Email incorrecto";
+    exit;
+}
+
+if ($edad &lt; ___ || $edad &gt; ___) {
+    echo "Edad incorrecta";
+    exit;
+}
+
+$sql = "INSERT INTO clientes (nombre, apellidos, email, edad, genero, aficiones, pais)
+        VALUES (:nombre, :apellidos, :email, :edad, :genero, :aficiones, :pais)";
+
+$stmt = $pdo-&gt;__________($sql);
+
+$stmt-&gt;__________([
+    ':nombre' =&gt; $nombre,
+    ':apellidos' =&gt; $apellidos,
+    ':email' =&gt; $email,
+    ':edad' =&gt; $edad,
+    ':genero' =&gt; $genero,
+    ':aficiones' =&gt; $aficiones,
+    ':pais' =&gt; $pais
+]);
+
+echo "Cliente insertado correctamente";
+
+?&gt;</code></pre>
+
+    <button class="secondary" onclick="showSolution('sol-insert-final')">Ver solución completa</button>
+    <div id="sol-insert-final" class="solution">
+<pre><code>&lt;?php
+
+$host = "localhost";
+$dbname = "tienda";
+$user = "root";
+$password = "";
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $password);
+    $pdo-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    die("Error de conexión: " . $e-&gt;getMessage());
+}
+
+$nombre = $_POST['nombre'];
+$apellidos = $_POST['apellidos'];
+$email = $_POST['email'];
+$edad = $_POST['edad'];
+$pais = $_POST['pais'];
+
+$genero = isset($_POST['genero']) ? $_POST['genero'] : "";
+$aficiones = isset($_POST['aficiones']) ? implode(',', $_POST['aficiones']) : "";
+
+if (empty($nombre) || empty($apellidos) || empty($email) || empty($edad) || empty($genero) || empty($pais)) {
+    echo "Todos los campos son obligatorios";
+    exit;
+}
+
+if (!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/', $nombre)) {
+    echo "Nombre incorrecto";
+    exit;
+}
+
+if (!preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/', $apellidos)) {
+    echo "Apellidos incorrectos";
+    exit;
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    echo "Email incorrecto";
+    exit;
+}
+
+if ($edad &lt; 18 || $edad &gt; 100) {
+    echo "Edad incorrecta";
+    exit;
+}
+
+$sql = "INSERT INTO clientes (nombre, apellidos, email, edad, genero, aficiones, pais)
+        VALUES (:nombre, :apellidos, :email, :edad, :genero, :aficiones, :pais)";
+
+$stmt = $pdo-&gt;prepare($sql);
+
+$stmt-&gt;execute([
+    ':nombre' =&gt; $nombre,
+    ':apellidos' =&gt; $apellidos,
+    ':email' =&gt; $email,
+    ':edad' =&gt; $edad,
+    ':genero' =&gt; $genero,
+    ':aficiones' =&gt; $aficiones,
+    ':pais' =&gt; $pais
+]);
+
+echo "Cliente insertado correctamente";
+
+?&gt;</code></pre>
+    </div>
+</section>
+
+<section id="css">
+    <h2>5. Ejercicio CSS</h2>
+
+    <div class="question" data-answer="flex">
+        <label>1. Para centrar con flexbox: display: ___;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="center">
+        <label>2. Centrar horizontalmente: justify-content: ___;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="center">
+        <label>3. Centrar verticalmente: align-items: ___;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="block">
+        <label>4. Para que el label ocupe una línea: display: ___;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <div class="question" data-answer="100%">
+        <label>5. Para que el input ocupe todo el ancho: width: ___;</label>
+        <input type="text" placeholder="Respuesta">
+        <div class="feedback"></div>
+    </div>
+
+    <button onclick="checkSection(this)">Comprobar CSS</button>
+    <button class="secondary" onclick="showSolution('sol-css')">Ver solución CSS</button>
+    <div class="score"></div>
+    <div id="sol-css" class="solution">
+<pre><code>body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 350px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+}
+
+input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}</code></pre>
+    </div>
+</section>
+
+<section>
+    <h2>Repaso rápido de validaciones que debes memorizar</h2>
+<pre><code>// Campo vacío
+empty($nombre)
+
+// Email válido
+filter_var($email, FILTER_VALIDATE_EMAIL)
+
+// Letras y espacios
+preg_match('/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/', $nombre)
+
+// Edad entre 18 y 100
+$edad &gt;= 18 &amp;&amp; $edad &lt;= 100
+
+// Radio button marcado
+isset($_POST['genero'])
+
+// Checkbox marcado
+isset($_POST['aficiones'])
+
+// Convertir array checkbox en texto
+implode(',', $_POST['aficiones'])</code></pre>
+</section>
+
+<script>
+    function normalize(text) {
+        return text
+            .trim()
+            .replace(/\s+/g, ' ')
+            .replace(/"/g, "'")
+            .replace(/;$/g, '')
+            .toLowerCase();
+    }
+
+    function checkSection(button) {
+        const section = button.closest('section');
+        const questions = section.querySelectorAll('.question');
+        let correct = 0;
+
+        questions.forEach(question => {
+            const expected = normalize(question.dataset.answer || '');
+            const input = question.querySelector('input, textarea');
+            const feedback = question.querySelector('.feedback');
+            const userAnswer = normalize(input.value);
+
+            let ok = userAnswer === expected;
+
+            // Aceptar algunas variantes razonables
+            if (!ok) {
+                const variants = getVariants(question.dataset.answer || '');
+                ok = variants.map(normalize).includes(userAnswer);
+            }
+
+            if (ok) {
+                correct++;
+                feedback.textContent = '✅ Correcto';
+                feedback.className = 'feedback ok';
+            } else {
+                feedback.textContent = '❌ Incorrecto. Revisa la solución o vuelve a intentarlo.';
+                feedback.className = 'feedback bad';
+            }
+        });
+
+        const score = section.querySelector('.score');
+        if (score) {
+            score.textContent = `Resultado: ${correct}/${questions.length}`;
+            score.className = correct === questions.length ? 'score ok' : 'score bad';
+        }
+    }
+
+    function getVariants(answer) {
+        const variants = [];
+
+        if (answer === 'empty($nombre) || empty($email) || empty($edad)') {
+            variants.push('empty($nombre)||empty($email)||empty($edad)');
+        }
+
+        if (answer === '!filter_var($email, FILTER_VALIDATE_EMAIL)') {
+            variants.push('filter_var($email, FILTER_VALIDATE_EMAIL) == false');
+            variants.push('filter_var($email, FILTER_VALIDATE_EMAIL) === false');
+        }
+
+        if (answer === '$edad < 18 || $edad > 100') {
+            variants.push('$edad<18||$edad>100');
+            variants.push('($edad < 18 || $edad > 100)');
+        }
+
+        if (answer.includes('preg_match')) {
+            variants.push(answer.replace(/áéíóúÁÉÍÓÚñÑ/g, ''));
+            variants.push(answer.replace("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$/", '"/^[a-zA-Z\\s]+$/"'));
+            variants.push(answer.replace("'/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$/', $nombre", '"/^[a-zA-Z\\s]+$/", $nombre'));
+        }
+
+        if (answer === 'implode(\',\', $_POST[\'aficiones\'])') {
+            variants.push('implode(",", $_POST["aficiones"])');
+        }
+
+        return variants;
+    }
+
+    function showSolution(id) {
+        const element = document.getElementById(id);
+        element.style.display = element.style.display === 'block' ? 'none' : 'block';
+    }
+</script>
+
+</body>
+</html>

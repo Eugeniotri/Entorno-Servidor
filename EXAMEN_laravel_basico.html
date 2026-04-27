@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Laravel Básico - Práctica Interactiva</title>
+  <style>
+    :root{
+      --bg1:#08111f;--bg2:#101b33;--card:rgba(255,255,255,.075);--border:rgba(255,255,255,.16);
+      --text:#eef2ff;--muted:#b9c2e6;--accent:#7aa7ff;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b;
+      --code:#0b1220;--radius:18px;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:linear-gradient(150deg,var(--bg1),var(--bg2));line-height:1.5}
+    .wrap{width:min(1100px,calc(100% - 24px));margin:auto;padding:24px 0 70px}.hero{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:24px;padding:22px;margin-bottom:18px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+    h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.7rem)} h2{margin:0 0 12px} h3{margin:18px 0 8px}.muted{color:var(--muted)}
+    .topbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:12px;padding:10px 13px;font-weight:700;cursor:pointer;background:var(--accent);color:#07101f;text-decoration:none;display:inline-block}.btn.secondary{background:#24395f;color:white}.btn.warn{background:var(--warn);color:#111}.btn.ok{background:var(--ok);color:#06130a}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:14px 0}.step{border-left:5px solid var(--accent)}
+    code,pre{background:var(--code);color:#dbeafe;border:1px solid rgba(255,255,255,.12);border-radius:12px} code{padding:2px 6px} pre{padding:12px;overflow:auto;white-space:pre-wrap}.exercise{margin-top:12px}.q{background:rgba(0,0,0,.18);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0}.q label{display:block;font-weight:700;margin-bottom:7px}.q input,.q textarea{width:100%;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0b1220;color:white;padding:10px;font-family:Consolas,monospace}.q textarea{min-height:95px}.feedback{margin-top:8px;font-weight:700}.good{color:#86efac}.bad{color:#fca5a5}.solution{display:none;margin-top:10px}.solution.show{display:block}.small{font-size:.92rem}.pill{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:4px 9px;color:#dbeafe;background:rgba(122,167,255,.14);margin:2px}.progress{height:12px;background:#0b1220;border-radius:999px;overflow:hidden;border:1px solid var(--border);margin-top:12px}.bar{height:100%;width:0%;background:var(--ok);transition:.25s}.score{font-size:1.05rem;font-weight:800;margin-top:8px}.notice{border-left:5px solid var(--warn);background:rgba(245,158,11,.1)}
+    @media(max-width:600px){.btn{width:100%;text-align:center}.hero{padding:16px}.card{padding:13px}.wrap{width:min(100% - 16px,1100px)}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>🧪 Examen Laravel Básico</h1>
+      <p class="muted">Práctica interactiva paso a paso: proyecto, base de datos, <code>.env</code>, migración, modelo, controlador, rutas y vista.</p>
+      <div class="topbar">
+        <button class="btn" onclick="checkAll()">Comprobar todo</button>
+        <button class="btn secondary" onclick="showAllSolutions()">Mostrar soluciones</button>
+        <button class="btn warn" onclick="resetAll()">Reiniciar</button>
+      </div>
+      <div class="score" id="score">Aciertos: 0 / 0</div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </section>
+
+    <section class="card notice">
+      <h2>📌 Enunciado general</h2>
+      <p>Vas a crear una aplicación Laravel básica llamada <strong>tienda</strong> para registrar productos en MySQL.</p>
+      <p>La tabla se llamará <code>productos</code> y tendrá los campos:</p>
+      <span class="pill">id</span><span class="pill">nombre</span><span class="pill">precio</span><span class="pill">stock</span><span class="pill">created_at</span><span class="pill">updated_at</span>
+    </section>
+
+    <section class="card step" id="paso1">
+      <h2>1️⃣ Crear proyecto Laravel</h2>
+      <p>Completa los comandos básicos.</p>
+      <div class="q" data-answer="composer create-project laravel/laravel tienda">
+        <label>Comando para crear el proyecto llamado <code>tienda</code>:</label>
+        <input type="text" placeholder="composer create-project ...">
+        <div class="feedback"></div><pre class="solution">composer create-project laravel/laravel tienda</pre>
+      </div>
+      <div class="q" data-answer="cd tienda">
+        <label>Comando para entrar en la carpeta del proyecto:</label>
+        <input type="text" placeholder="cd ...">
+        <div class="feedback"></div><pre class="solution">cd tienda</pre>
+      </div>
+      <div class="q" data-answer="php artisan serve">
+        <label>Comando para arrancar el servidor de Laravel:</label>
+        <input type="text" placeholder="php artisan ...">
+        <div class="feedback"></div><pre class="solution">php artisan serve</pre>
+      </div>
+    </section>
+
+    <section class="card step" id="paso2">
+      <h2>2️⃣ Crear base de datos en MySQL</h2>
+      <p>Base de datos necesaria para el proyecto.</p>
+      <div class="q" data-answer="CREATE DATABASE tienda;">
+        <label>SQL para crear la base de datos <code>tienda</code>:</label>
+        <input type="text" placeholder="CREATE DATABASE ...">
+        <div class="feedback"></div><pre class="solution">CREATE DATABASE tienda;</pre>
+      </div>
+    </section>
+
+    <section class="card step" id="paso3">
+      <h2>3️⃣ Configurar Laravel con MySQL en <code>.env</code></h2>
+      <p>Rellena la configuración típica usando usuario <code>root</code> y contraseña vacía.</p>
+      <div class="q" data-answer="DB_CONNECTION=mysql|DB_HOST=127.0.0.1|DB_PORT=3306|DB_DATABASE=tienda|DB_USERNAME=root|DB_PASSWORD=">
+        <label>Completa el bloque del archivo <code>.env</code>:</label>
+        <textarea placeholder="DB_CONNECTION=...
+DB_HOST=...
+DB_PORT=...
+DB_DATABASE=...
+DB_USERNAME=...
+DB_PASSWORD="></textarea>
+        <div class="feedback"></div><pre class="solution">DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=tienda
+DB_USERNAME=root
+DB_PASSWORD=</pre>
+      </div>
+      <div class="q" data-answer="php artisan config:clear">
+        <label>Comando para limpiar la configuración cacheada tras tocar <code>.env</code>:</label>
+        <input type="text" placeholder="php artisan ...">
+        <div class="feedback"></div><pre class="solution">php artisan config:clear</pre>
+      </div>
+      <div class="q" data-answer="php artisan migrate">
+        <label>Comando que sirve también para probar si Laravel conecta con la BD:</label>
+        <input type="text" placeholder="php artisan ...">
+        <div class="feedback"></div><pre class="solution">php artisan migrate</pre>
+      </div>
+    </section>
+
+    <section class="card step" id="paso4">
+      <h2>4️⃣ Crear migración</h2>
+      <p>Vas a crear la tabla <code>productos</code>.</p>
+      <div class="q" data-answer="php artisan make:migration create_productos_table">
+        <label>Comando para crear la migración:</label>
+        <input type="text" placeholder="php artisan make:migration ...">
+        <div class="feedback"></div><pre class="solution">php artisan make:migration create_productos_table</pre>
+      </div>
+      <div class="q" data-answer="$table->string('nombre');|$table->decimal('precio', 8, 2);|$table->integer('stock')->default(0);">
+        <label>Dentro de <code>Schema::create('productos')</code>, escribe los campos de la tabla:</label>
+        <textarea placeholder="$table->id();
+...
+$table->timestamps();"></textarea>
+        <div class="feedback"></div><pre class="solution">$table->string('nombre');
+$table->decimal('precio', 8, 2);
+$table->integer('stock')->default(0);</pre>
+      </div>
+      <div class="q" data-answer="php artisan migrate">
+        <label>Comando para ejecutar la migración y crear la tabla:</label>
+        <input type="text" placeholder="php artisan ...">
+        <div class="feedback"></div><pre class="solution">php artisan migrate</pre>
+      </div>
+    </section>
+
+    <section class="card step" id="paso5">
+      <h2>5️⃣ Crear modelo</h2>
+      <p>Modelo que representa la tabla <code>productos</code>.</p>
+      <div class="q" data-answer="php artisan make:model Producto">
+        <label>Comando para crear el modelo <code>Producto</code>:</label>
+        <input type="text" placeholder="php artisan make:model ...">
+        <div class="feedback"></div><pre class="solution">php artisan make:model Producto</pre>
+      </div>
+      <div class="q" data-answer="protected $fillable = ['nombre', 'precio', 'stock'];">
+        <label>Propiedad <code>$fillable</code> del modelo:</label>
+        <input type="text" placeholder="protected $fillable = ...">
+        <div class="feedback"></div><pre class="solution">protected $fillable = ['nombre', 'precio', 'stock'];</pre>
+      </div>
+      <div class="q" data-answer="class Producto extends Model">
+        <label>Cabecera de la clase del modelo:</label>
+        <input type="text" placeholder="class Producto extends ...">
+        <div class="feedback"></div><pre class="solution">class Producto extends Model</pre>
+      </div>
+    </section>
+
+    <section class="card step" id="paso6">
+      <h2>6️⃣ Crear controlador</h2>
+      <p>Controlador con dos métodos: <code>index()</code> y <code>procesar()</code>.</p>
+      <div class="q" data-answer="php artisan make:controller ProductoController">
+        <label>Comando para crear el controlador:</label>
+        <input type="text" placeholder="php artisan make:controller ...">
+        <div class="feedback"></div><pre class="solution">php artisan make:controller ProductoController</pre>
+      </div>
+      <div class="q" data-answer="return view('productos');">
+        <label>Método <code>index()</code>: línea para mostrar la vista <code>productos.blade.php</code>:</label>
+        <input type="text" placeholder="return view(...);">
+        <div class="feedback"></div><pre class="solution">return view('productos');</pre>
+      </div>
+      <div class="q" data-answer="$request->validate([|'nombre' => 'required|string|max:100',|'precio' => 'required|numeric|min:0',|'stock' => 'required|integer|min:0',|]);">
+        <label>Validación dentro de <code>procesar(Request $request)</code>:</label>
+        <textarea placeholder="$request->validate([
+    'nombre' => ...,
+    'precio' => ...,
+    'stock' => ...,
+]);"></textarea>
+        <div class="feedback"></div><pre class="solution">$request->validate([
+    'nombre' => 'required|string|max:100',
+    'precio' => 'required|numeric|min:0',
+    'stock' => 'required|integer|min:0',
+]);</pre>
+      </div>
+      <div class="q" data-answer="Producto::create($request->all());">
+        <label>Línea para insertar el producto usando el modelo:</label>
+        <input type="text" placeholder="Producto::...">
+        <div class="feedback"></div><pre class="solution">Producto::create($request->all());</pre>
+      </div>
+      <div class="q" data-answer="return redirect('/')->with('success', 'Producto guardado correctamente');">
+        <label>Línea para volver al formulario con mensaje de éxito:</label>
+        <input type="text" placeholder="return redirect(...)">
+        <div class="feedback"></div><pre class="solution">return redirect('/')->with('success', 'Producto guardado correctamente');</pre>
+      </div>
+    </section>
+
+    <section class="card step" id="paso7">
+      <h2>7️⃣ Rutas en <code>routes/web.php</code></h2>
+      <p>Necesitas una ruta GET para mostrar el formulario y una POST para procesarlo.</p>
+      <div class="q" data-answer="use App\Http\Controllers\ProductoController;">
+        <label>Importar el controlador arriba del archivo:</label>
+        <input type="text" placeholder="use App\Http\Controllers\...;">
+        <div class="feedback"></div><pre class="solution">use App\Http\Controllers\ProductoController;</pre>
+      </div>
+      <div class="q" data-answer="Route::get('/', [ProductoController::class, 'index']);">
+        <label>Ruta GET principal:</label>
+        <input type="text" placeholder="Route::get(...)">
+        <div class="feedback"></div><pre class="solution">Route::get('/', [ProductoController::class, 'index']);</pre>
+      </div>
+      <div class="q" data-answer="Route::post('/procesar', [ProductoController::class, 'procesar'])->name('procesar');">
+        <label>Ruta POST para procesar el formulario:</label>
+        <input type="text" placeholder="Route::post(...)">
+        <div class="feedback"></div><pre class="solution">Route::post('/procesar', [ProductoController::class, 'procesar'])->name('procesar');</pre>
+      </div>
+    </section>
+
+    <section class="card step" id="paso8">
+      <h2>8️⃣ Vista <code>resources/views/productos.blade.php</code></h2>
+      <p>Formulario Blade con CSRF, campos y errores.</p>
+      <div class="q" data-answer="<form action=\"{{ route('procesar') }}\" method=\"POST\">">
+        <label>Etiqueta de apertura del formulario:</label>
+        <input type="text" placeholder="<form action=... method=...>">
+        <div class="feedback"></div><pre class="solution">&lt;form action="{{ route('procesar') }}" method="POST"&gt;</pre>
+      </div>
+      <div class="q" data-answer="@csrf">
+        <label>Directiva obligatoria de seguridad en formularios POST:</label>
+        <input type="text" placeholder="@...">
+        <div class="feedback"></div><pre class="solution">@csrf</pre>
+      </div>
+      <div class="q" data-answer="<input type=\"text\" name=\"nombre\" value=\"{{ old('nombre') }}\">">
+        <label>Input para el nombre conservando el valor anterior:</label>
+        <input type="text" placeholder="<input type=...>">
+        <div class="feedback"></div><pre class="solution">&lt;input type="text" name="nombre" value="{{ old('nombre') }}"&gt;</pre>
+      </div>
+      <div class="q" data-answer="@error('nombre')|<p>{{ $message }}</p>|@enderror">
+        <label>Bloque Blade para mostrar error del campo <code>nombre</code>:</label>
+        <textarea placeholder="@error(...)
+...
+@enderror"></textarea>
+        <div class="feedback"></div><pre class="solution">@error('nombre')
+    &lt;p&gt;{{ $message }}&lt;/p&gt;
+@enderror</pre>
+      </div>
+      <div class="q" data-answer="@if(session('success'))|<p>{{ session('success') }}</p>|@endif">
+        <label>Bloque Blade para mostrar el mensaje de éxito de sesión:</label>
+        <textarea placeholder="@if(...)
+...
+@endif"></textarea>
+        <div class="feedback"></div><pre class="solution">@if(session('success'))
+    &lt;p&gt;{{ session('success') }}&lt;/p&gt;
+@endif</pre>
+      </div>
+    </section>
+
+    <section class="card step" id="solucion-final">
+      <h2>✅ Solución completa de referencia</h2>
+      <button class="btn secondary" onclick="toggleFinal()">Mostrar / ocultar solución completa</button>
+      <div id="finalCode" class="solution">
+        <h3>Comandos</h3>
+<pre>composer create-project laravel/laravel tienda
+cd tienda
+php artisan serve</pre>
+        <h3>.env</h3>
+<pre>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=tienda
+DB_USERNAME=root
+DB_PASSWORD=</pre>
+        <h3>Migración</h3>
+<pre>Schema::create('productos', function (Blueprint $table) {
+    $table->id();
+    $table->string('nombre');
+    $table->decimal('precio', 8, 2);
+    $table->integer('stock')->default(0);
+    $table->timestamps();
+});</pre>
+        <h3>Modelo Producto.php</h3>
+<pre>&lt;?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Producto extends Model
+{
+    protected $fillable = ['nombre', 'precio', 'stock'];
+}</pre>
+        <h3>ProductoController.php</h3>
+<pre>&lt;?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Producto;
+
+class ProductoController extends Controller
+{
+    public function index()
+    {
+        return view('productos');
+    }
+
+    public function procesar(Request $request)
+    {
+        $request->validate([
+            'nombre' => 'required|string|max:100',
+            'precio' => 'required|numeric|min:0',
+            'stock' => 'required|integer|min:0',
+        ]);
+
+        Producto::create($request->all());
+
+        return redirect('/')->with('success', 'Producto guardado correctamente');
+    }
+}</pre>
+        <h3>routes/web.php</h3>
+<pre>&lt;?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductoController;
+
+Route::get('/', [ProductoController::class, 'index']);
+Route::post('/procesar', [ProductoController::class, 'procesar'])->name('procesar');</pre>
+        <h3>productos.blade.php</h3>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Productos&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;Registrar producto&lt;/h1&gt;
+
+    @if(session('success'))
+        &lt;p&gt;{{ session('success') }}&lt;/p&gt;
+    @endif
+
+    &lt;form action="{{ route('procesar') }}" method="POST"&gt;
+        @csrf
+
+        &lt;label&gt;Nombre:&lt;/label&gt;
+        &lt;input type="text" name="nombre" value="{{ old('nombre') }}"&gt;
+        @error('nombre')
+            &lt;p&gt;{{ $message }}&lt;/p&gt;
+        @enderror
+
+        &lt;label&gt;Precio:&lt;/label&gt;
+        &lt;input type="number" step="0.01" name="precio" value="{{ old('precio') }}"&gt;
+        @error('precio')
+            &lt;p&gt;{{ $message }}&lt;/p&gt;
+        @enderror
+
+        &lt;label&gt;Stock:&lt;/label&gt;
+        &lt;input type="number" name="stock" value="{{ old('stock') }}"&gt;
+        @error('stock')
+            &lt;p&gt;{{ $message }}&lt;/p&gt;
+        @enderror
+
+        &lt;button type="submit"&gt;Guardar&lt;/button&gt;
+    &lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+    </section>
+  </main>
+
+<script>
+function norm(s){return (s||'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'|').replace(/\s*;\s*/g,';').trim();}
+function checkQuestion(q){
+  const field=q.querySelector('input, textarea'); const feedback=q.querySelector('.feedback'); const expected=q.dataset.answer; const val=norm(field.value);
+  let ok=false;
+  if(expected.includes('|')){
+    ok=expected.split('|').every(part=>val.includes(norm(part)));
+  }else{ ok=val===norm(expected); }
+  feedback.textContent=ok?'✅ Correcto':'❌ Revisa la respuesta'; feedback.className='feedback '+(ok?'good':'bad');
+  q.dataset.ok=ok?'1':'0'; return ok;
+}
+function checkAll(){
+  const qs=[...document.querySelectorAll('.q')]; let ok=0; qs.forEach(q=>{if(checkQuestion(q)) ok++;});
+  document.getElementById('score').textContent=`Aciertos: ${ok} / ${qs.length}`;
+  document.getElementById('bar').style.width=(ok/qs.length*100)+'%';
+  localStorage.setItem('laravel_basico_answers', JSON.stringify(qs.map(q=>q.querySelector('input, textarea').value)));
+}
+function showAllSolutions(){document.querySelectorAll('.solution').forEach(s=>s.classList.add('show'));}
+function resetAll(){
+  document.querySelectorAll('input, textarea').forEach(i=>i.value='');
+  document.querySelectorAll('.feedback').forEach(f=>{f.textContent='';f.className='feedback';});
+  document.querySelectorAll('.solution').forEach(s=>s.classList.remove('show'));
+  document.getElementById('score').textContent='Aciertos: 0 / '+document.querySelectorAll('.q').length;
+  document.getElementById('bar').style.width='0%';
+  localStorage.removeItem('laravel_basico_answers');
+}
+function toggleFinal(){document.getElementById('finalCode').classList.toggle('show');}
+document.querySelectorAll('.q input,.q textarea').forEach(el=>{el.addEventListener('blur',()=>checkQuestion(el.closest('.q')));el.addEventListener('input',()=>localStorage.setItem('laravel_basico_answers', JSON.stringify([...document.querySelectorAll('.q')].map(q=>q.querySelector('input, textarea').value))));});
+window.addEventListener('load',()=>{
+  const qs=[...document.querySelectorAll('.q')]; document.getElementById('score').textContent='Aciertos: 0 / '+qs.length;
+  const saved=JSON.parse(localStorage.getItem('laravel_basico_answers')||'[]');
+  qs.forEach((q,i)=>{if(saved[i]) q.querySelector('input, textarea').value=saved[i];});
+});
+</script>
+</body>
+</html>

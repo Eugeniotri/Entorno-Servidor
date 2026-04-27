@@ -64,6 +64,8 @@
       color: black;
       font-weight: bold;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
     }
 
     .btn-secondary {
@@ -83,6 +85,8 @@
       background: var(--card);
       border: 1px solid var(--card-border);
       transition: 0.2s;
+      text-decoration: none;
+      color: inherit;
     }
 
     .card:hover {
@@ -118,6 +122,9 @@
           <a class="btn-secondary btn" href="montgo.html">MongoDB</a>
           <a class="btn-secondary btn" href="laravel.html">Laravel</a>
           <a class="btn-secondary btn" href="api_php.html">API PHP</a>
+          <a class="btn-secondary btn" href="EXAMEN_php.html">Examen PHP</a>
+          <!-- NUEVO -->
+          <a class="btn-secondary btn" href="EXAMEN_laravel_basico.html">Examen Laravel</a>
         </div>
       </div>
     </div>
@@ -178,37 +185,30 @@
         <p>Despliegue y servidores.</p>
       </a>
 
-      <!-- Mongo -->
-      <a class="card" href="montgo.html">
-        <div class="tag">EXTRA</div>
-        <h3>MongoDB</h3>
-        <p>find(), $gt, $lt, $or, insertOne, updateOne, deleteOne.</p>
-        <div class="meta">🔥 Examen</div>
+      <!-- EXAMEN PHP -->
+      <a class="card" href="EXAMEN_php.html">
+        <div class="tag" style="background: rgba(239,68,68,0.2); color:#fecaca;">
+          EXAMEN PHP
+        </div>
+        <h3>Formulario PHP + PDO</h3>
+        <p>
+          Práctica interactiva de formularios, validaciones,
+          PDO, prepare(), execute().
+        </p>
+        <div class="meta">🔥 PRACTICAR</div>
       </a>
 
-      <!-- Laravel -->
-      <a class="card" href="laravel.html">
-        <div class="tag" style="background: rgba(34,197,94,0.2); color:#86efac;">
-          LARAVEL
+      <!-- NUEVO EXAMEN LARAVEL -->
+      <a class="card" href="EXAMEN_laravel_basico.html">
+        <div class="tag" style="background: rgba(59,130,246,0.2); color:#bfdbfe;">
+          EXAMEN LARAVEL
         </div>
-        <h3>Laravel completo</h3>
+        <h3>Laravel paso a paso</h3>
         <p>
-          Práctica de rutas, controladores, vistas, validación,
-          Eloquent, migraciones y relaciones tipo examen.
+          Proyecto desde cero: .env, migraciones,
+          modelo, controlador, rutas y vista.
         </p>
-        <div class="meta">🔥 IMPORTANTE</div>
-      </a>
-
-      <!-- API PHP -->
-      <a class="card" href="api_php.html">
-        <div class="tag" style="background: rgba(255,193,7,0.2); color:#fde68a;">
-          API PHP
-        </div>
-        <h3>Funciones PHP (API)</h3>
-        <p>
-          Variables, arrays, strings, PDO, sesiones, cookies y seguridad con test y práctica.
-        </p>
-        <div class="meta">🔥 MUY EXAMEN</div>
+        <div class="meta">🔥 MUY IMPORTANTE</div>
       </a>
 
     </div>
