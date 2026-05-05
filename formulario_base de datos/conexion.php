@@ -11,3 +11,10 @@ try {
 } catch (PDOException $e) {
     die ( "Error de conexión: " . $e->getMessage());
 }
+
+
+$conn= new mysqli($host,$user,$password,$dbname);
+if($conn->connect_Error){
+    die("Error de conexion" . $conn->connect_Error)
+
+}else{"conexion correcta";}

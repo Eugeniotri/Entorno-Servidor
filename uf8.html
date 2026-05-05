@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UF8 - Aplicaciones Web Híbridas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+            color: #222;
+        }
+
+        header {
+            background: #1f3a5f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+        .ideas ul {
+            line-height: 1.8;
+        }
+
+        .importante {
+            background: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .question-box {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .options button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #f9f9f9;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: left;
+        }
+
+        .options button:hover {
+            background: #e9f2ff;
+        }
+
+        .correct {
+            background: #d4edda !important;
+            border-color: #28a745 !important;
+        }
+
+        .incorrect {
+            background: #f8d7da !important;
+            border-color: #dc3545 !important;
+        }
+
+        #feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .feedback-ok {
+            background: #d4edda;
+            border-left: 6px solid #28a745;
+        }
+
+        .feedback-ko {
+            background: #f8d7da;
+            border-left: 6px solid #dc3545;
+        }
+
+        #nextBtn,
+        #restartBtn {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #1f3a5f;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            display: none;
+        }
+
+        #nextBtn:hover,
+        #restartBtn:hover {
+            background: #2d5488;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: #eef3f8;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .final {
+            text-align: center;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>UF8 - Aplicaciones Web Híbridas</h1>
+        <p>Resumen para examen tipo test + cuestionario interactivo</p>
+    </header>
+
+    <main>
+        <section class="ideas">
+            <h2>Ideas que debes recordar para un examen tipo test</h2>
+
+            <div class="importante">
+                <strong>Idea clave:</strong> un mashup no consiste solo en insertar contenido externo. Debe acceder a
+                datos externos, procesarlos o combinarlos para aportar un nuevo valor.
+            </div>
+
+            <ul>
+                <li><strong>Mashup o aplicación web híbrida:</strong> aplicación que combina datos o servicios de varias
+                    fuentes externas.</li>
+                <li><strong>API:</strong> interfaz que permite que dos aplicaciones se comuniquen siguiendo unas reglas.
+                </li>
+                <li><strong>Fuentes habituales:</strong> APIs, JSON, XML, RSS, Atom, web scraping y datos propios.</li>
+                <li><strong>Arquitectura básica:</strong> proveedor de contenidos, sitio mashup y cliente web.</li>
+                <li><strong>Tipos por contenido:</strong> mapas, compras, fotos/vídeos y noticias.</li>
+                <li><strong>Tipos por ejecución:</strong> servidor, cliente o mixto.</li>
+                <li><strong>Ventaja principal:</strong> reutilizar servicios existentes ahorra tiempo y coste.</li>
+                <li><strong>Inconveniente principal:</strong> dependencia de terceros.</li>
+                <li><strong>OAuth2:</strong> protocolo de autorización que permite acceder a datos privados usando
+                    tokens.</li>
+                <li><strong>Token:</strong> llave digital temporal que permite acceder a recursos sin usar la contraseña
+                    del usuario.</li>
+                <li><strong>Access token:</strong> token que permite acceder al recurso protegido.</li>
+                <li><strong>Refresh token:</strong> token que permite obtener un nuevo access token cuando caduca.</li>
+                <li><strong>JWT:</strong> JSON Web Token. Es un token firmado digitalmente. No cifra por defecto.</li>
+                <li><strong>JSON y XML:</strong> formatos de intercambio de información usados por servicios web.</li>
+                <li><strong>RSS:</strong> formato basado en XML para distribuir contenidos actualizados, como noticias.
+                </li>
+                <li><strong>Etiquetas RSS importantes:</strong> &lt;rss&gt;, &lt;channel&gt; e &lt;item&gt;.</li>
+                <li><strong>cURL:</strong> librería PHP potente para peticiones HTTP complejas.</li>
+                <li><strong>file_get_contents():</strong> opción sencilla para obtener contenido de una URL.</li>
+            </ul>
+        </section>
+
+        <section id="quiz">
+            <h2>Cuestionario interactivo - 25 preguntas</h2>
+
+            <div class="stats">
+                <div class="stat">Pregunta: <span id="questionNumber">1</span></div>
+                <div class="stat">Aciertos: <span id="score">0</span></div>
+                <div class="stat">Fallos: <span id="fails">0</span></div>
+                <div class="stat">Pendientes: <span id="pending">25</span></div>
+            </div>
+
+            <div id="questionBox" class="question-box"></div>
+            <div id="options" class="options"></div>
+            <div id="feedback"></div>
+            <button id="nextBtn">Siguiente pregunta</button>
+            <button id="restartBtn">Reiniciar test</button>
+        </section>
+    </main>
+
+    <script>
+        const originalQuestions = [
+            {
+                question: "¿Qué es una aplicación web híbrida o mashup?",
+                options: [
+                    "Una aplicación que solo funciona sin conexión",
+                    "Una aplicación que combina datos o servicios de varias fuentes",
+                    "Una página web hecha únicamente con HTML",
+                    "Una aplicación que no usa Internet"
+                ],
+                answer: 1,
+                explanation: "Un mashup combina datos o funcionalidades de diferentes fuentes para crear un nuevo servicio."
+            },
+            {
+                question: "¿Cuál de estas acciones NO sería suficiente para considerar una web como mashup?",
+                options: [
+                    "Usar una API de mapas y datos propios",
+                    "Procesar datos de YouTube y mostrarlos combinados",
+                    "Insertar un vídeo de YouTube sin procesar datos",
+                    "Combinar noticias RSS de varios medios"
+                ],
+                answer: 2,
+                explanation: "Insertar contenido externo sin acceder ni procesar datos no se considera mashup."
+            },
+            {
+                question: "¿Cuál es una fuente habitual de datos en los mashups?",
+                options: [
+                    "APIs",
+                    "Solo imágenes locales",
+                    "Únicamente archivos PDF",
+                    "Solo formularios HTML"
+                ],
+                answer: 0,
+                explanation: "Las APIs son una de las fuentes más habituales para crear mashups."
+            },
+            {
+                question: "¿Qué formatos se usan frecuentemente para intercambiar datos en servicios web?",
+                options: [
+                    "DOCX y PPTX",
+                    "MP3 y AVI",
+                    "JSON y XML",
+                    "EXE y ZIP"
+                ],
+                answer: 2,
+                explanation: "JSON y XML son formatos habituales para intercambiar información entre aplicaciones."
+            },
+            {
+                question: "¿Cuál es la arquitectura básica de un mashup?",
+                options: [
+                    "Base de datos, impresora y teclado",
+                    "Proveedor de contenidos, sitio mashup y cliente web",
+                    "Router, switch y monitor",
+                    "HTML, CSS y Photoshop"
+                ],
+                answer: 1,
+                explanation: "La arquitectura básica incluye proveedor de contenidos, sitio mashup y cliente web."
+            },
+            {
+                question: "¿Cuál es el principal inconveniente de usar mashups?",
+                options: [
+                    "No pueden usar JavaScript",
+                    "Dependencia de proveedores externos",
+                    "No pueden mostrar mapas",
+                    "No permiten usar APIs"
+                ],
+                answer: 1,
+                explanation: "Si falla el proveedor externo, puede fallar también el mashup."
+            },
+            {
+                question: "¿Cuál es una ventaja importante de los mashups?",
+                options: [
+                    "Obligan a programarlo todo desde cero",
+                    "Aumentan siempre el coste del desarrollo",
+                    "Permiten reutilizar servicios ya existentes",
+                    "No pueden conectarse a servicios externos"
+                ],
+                answer: 2,
+                explanation: "Los mashups permiten reutilizar servicios existentes, reduciendo tiempo y coste."
+            },
+            {
+                question: "¿Qué tipo de mashup mostraría viviendas sobre Google Maps?",
+                options: [
+                    "Mashup de noticias",
+                    "Mashup de mapas",
+                    "Mashup de audio",
+                    "Mashup de correo"
+                ],
+                answer: 1,
+                explanation: "Cuando se representa información sobre un mapa, hablamos de mashup de mapas."
+            },
+            {
+                question: "¿Qué tecnología permite actualizar partes de una web sin recargar toda la página?",
+                options: [
+                    "AJAX",
+                    "FTP",
+                    "BIOS",
+                    "SMTP"
+                ],
+                answer: 0,
+                explanation: "AJAX permite realizar peticiones y actualizar contenido sin recargar toda la página."
+            },
+            {
+                question: "¿Qué es una API?",
+                options: [
+                    "Una imagen comprimida",
+                    "Una interfaz para comunicar aplicaciones",
+                    "Un tipo de cable de red",
+                    "Un lenguaje exclusivo para bases de datos"
+                ],
+                answer: 1,
+                explanation: "Una API permite que aplicaciones distintas se comuniquen mediante reglas definidas."
+            },
+            {
+                question: "¿Qué es OAuth2?",
+                options: [
+                    "Un lenguaje de programación",
+                    "Un protocolo de autorización",
+                    "Un formato de imagen",
+                    "Un servidor web"
+                ],
+                answer: 1,
+                explanation: "OAuth2 es un protocolo de autorización que permite conceder acceso a recursos protegidos."
+            },
+            {
+                question: "¿Para qué sirve principalmente un token en OAuth2?",
+                options: [
+                    "Para sustituir el HTML",
+                    "Para acceder a recursos sin entregar la contraseña del usuario",
+                    "Para borrar una base de datos",
+                    "Para diseñar estilos CSS"
+                ],
+                answer: 1,
+                explanation: "El token permite acceder a recursos autorizados sin que la app conozca la contraseña."
+            },
+            {
+                question: "¿Qué token permite acceder directamente al recurso protegido?",
+                options: [
+                    "Access token",
+                    "Refresh token",
+                    "CSS token",
+                    "HTML token"
+                ],
+                answer: 0,
+                explanation: "El access token es el que se usa para acceder al recurso protegido."
+            },
+            {
+                question: "¿Para qué sirve un refresh token?",
+                options: [
+                    "Para cambiar el diseño de la web",
+                    "Para obtener un nuevo access token cuando caduca",
+                    "Para comprimir imágenes",
+                    "Para convertir HTML en CSS"
+                ],
+                answer: 1,
+                explanation: "El refresh token permite solicitar un nuevo access token sin pedir login otra vez."
+            },
+            {
+                question: "¿Qué ocurre normalmente con un access token?",
+                options: [
+                    "No caduca nunca",
+                    "Tiene una duración limitada",
+                    "Es la contraseña del usuario",
+                    "Solo sirve para escribir CSS"
+                ],
+                answer: 1,
+                explanation: "Los access token suelen caducar por seguridad."
+            },
+            {
+                question: "¿Qué significa JWT?",
+                options: [
+                    "Java Web Table",
+                    "JSON Web Token",
+                    "JavaScript Website Tool",
+                    "Joint Web Transfer"
+                ],
+                answer: 1,
+                explanation: "JWT significa JSON Web Token."
+            },
+            {
+                question: "¿Cuál de estas afirmaciones sobre JWT es correcta?",
+                options: [
+                    "JWT cifra siempre los datos por defecto",
+                    "JWT no puede usarse en aplicaciones web",
+                    "JWT está firmado digitalmente para verificar su integridad",
+                    "JWT es lo mismo que CSS"
+                ],
+                answer: 2,
+                explanation: "JWT normalmente está firmado. Eso permite comprobar que no ha sido modificado."
+            },
+            {
+                question: "¿Cuál es la diferencia más correcta entre OAuth2 y JWT?",
+                options: [
+                    "OAuth2 es un protocolo y JWT es un formato de token",
+                    "OAuth2 es una imagen y JWT es un vídeo",
+                    "OAuth2 solo sirve para CSS",
+                    "No hay ninguna diferencia"
+                ],
+                answer: 0,
+                explanation: "OAuth2 define el proceso de autorización; JWT es un formato de token."
+            },
+            {
+                question: "¿Qué función de PHP convierte una cadena JSON en un objeto o array PHP?",
+                options: [
+                    "json_encode()",
+                    "json_decode()",
+                    "xml_parse()",
+                    "curl_init()"
+                ],
+                answer: 1,
+                explanation: "json_decode() decodifica una cadena JSON y la convierte en objeto o array PHP."
+            },
+            {
+                question: "¿Qué función de PHP convierte una variable PHP a formato JSON?",
+                options: [
+                    "json_encode()",
+                    "json_decode()",
+                    "simplexml_load_file()",
+                    "echo_json()"
+                ],
+                answer: 0,
+                explanation: "json_encode() transforma una variable PHP en una cadena JSON."
+            },
+            {
+                question: "¿Qué extensión de PHP facilita trabajar con XML?",
+                options: [
+                    "SimpleXML",
+                    "SimpleCSS",
+                    "TokenHTML",
+                    "MapScript"
+                ],
+                answer: 0,
+                explanation: "SimpleXML permite cargar y procesar documentos XML en PHP."
+            },
+            {
+                question: "¿Qué etiqueta principal define un documento RSS?",
+                options: [
+                    "<html>",
+                    "<rss>",
+                    "<body>",
+                    "<script>"
+                ],
+                answer: 1,
+                explanation: "La etiqueta <rss> define el documento RSS y su versión."
+            },
+            {
+                question: "¿Qué etiqueta de RSS representa cada noticia o artículo?",
+                options: [
+                    "<item>",
+                    "<style>",
+                    "<footer>",
+                    "<meta>"
+                ],
+                answer: 0,
+                explanation: "Cada bloque <item> representa una noticia o artículo dentro del feed RSS."
+            },
+            {
+                question: "¿Qué herramienta de PHP es más adecuada para peticiones HTTP complejas?",
+                options: [
+                    "cURL",
+                    "file_get_contents() siempre",
+                    "HTML puro",
+                    "CSS externo"
+                ],
+                answer: 0,
+                explanation: "cURL es más potente y permite trabajar con peticiones complejas, cookies, certificados, POST, PUT, etc."
+            },
+            {
+                question: "¿Cuándo es más apropiado usar file_get_contents()?",
+                options: [
+                    "Para peticiones simples a una URL",
+                    "Para gestionar cookies complejas",
+                    "Para hacer siempre autenticación OAuth2 avanzada",
+                    "Para sustituir todas las APIs"
+                ],
+                answer: 0,
+                explanation: "file_get_contents() es útil para recuperar contenido simple de una URL."
+            }
+        ];
+
+        let questions = [...originalQuestions];
+        let currentQuestion = null;
+        let score = 0;
+        let fails = 0;
+        let answered = false;
+        let totalAttempts = 0;
+
+        const questionBox = document.getElementById("questionBox");
+        const optionsBox = document.getElementById("options");
+        const feedback = document.getElementById("feedback");
+        const nextBtn = document.getElementById("nextBtn");
+        const restartBtn = document.getElementById("restartBtn");
+        const scoreSpan = document.getElementById("score");
+        const failsSpan = document.getElementById("fails");
+        const pendingSpan = document.getElementById("pending");
+        const questionNumberSpan = document.getElementById("questionNumber");
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startQuiz() {
+            questions = shuffle([...originalQuestions]);
+            score = 0;
+            fails = 0;
+            totalAttempts = 0;
+            restartBtn.style.display = "none";
+            nextBtn.style.display = "none";
+            loadQuestion();
+            updateStats();
+        }
+
+        function loadQuestion() {
+            if (questions.length === 0) {
+                showFinal();
+                return;
+            }
+
+            answered = false;
+            currentQuestion = questions.shift();
+            totalAttempts++;
+
+            questionBox.textContent = currentQuestion.question;
+            optionsBox.innerHTML = "";
+            feedback.style.display = "none";
+            feedback.className = "";
+            nextBtn.style.display = "none";
+
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.textContent = option;
+                button.onclick = () => checkAnswer(index, button);
+                optionsBox.appendChild(button);
+            });
+
+            updateStats();
+        }
+
+        function checkAnswer(selectedIndex, selectedButton) {
+            if (answered) return;
+            answered = true;
+
+            const buttons = optionsBox.querySelectorAll("button");
+            buttons.forEach(button => button.disabled = true);
+
+            if (selectedIndex === currentQuestion.answer) {
+                score++;
+                selectedButton.classList.add("correct");
+                feedback.innerHTML = "<strong>Correcto.</strong> Muy bien.";
+                feedback.className = "feedback-ok";
+            } else {
+                fails++;
+                selectedButton.classList.add("incorrect");
+                buttons[currentQuestion.answer].classList.add("correct");
+                feedback.innerHTML =
+                    "<strong>Incorrecto.</strong><br>" +
+                    "La respuesta correcta es: <strong>" + currentQuestion.options[currentQuestion.answer] + "</strong><br>" +
+                    "Explicación: " + currentQuestion.explanation + "<br><br>" +
+                    "Esta pregunta volverá a salir más adelante para que la refuerces.";
+
+                feedback.className = "feedback-ko";
+
+                questions.push(currentQuestion);
+            }
+
+            feedback.style.display = "block";
+            nextBtn.style.display = "inline-block";
+            updateStats();
+        }
+
+        function updateStats() {
+            scoreSpan.textContent = score;
+            failsSpan.textContent = fails;
+            pendingSpan.textContent = questions.length;
+            questionNumberSpan.textContent = totalAttempts === 0 ? 1 : totalAttempts;
+        }
+
+        function showFinal() {
+            questionBox.innerHTML = "<div class='final'><h3>Test terminado</h3><p>Has respondido correctamente todas las preguntas.</p><p><strong>Aciertos:</strong> " + score + "</p><p><strong>Fallos acumulados:</strong> " + fails + "</p></div>";
+            optionsBox.innerHTML = "";
+            feedback.style.display = "none";
+            nextBtn.style.display = "none";
+            restartBtn.style.display = "inline-block";
+            pendingSpan.textContent = 0;
+        }
+
+        nextBtn.addEventListener("click", loadQuestion);
+        restartBtn.addEventListener("click", startQuiz);
+
+        startQuiz();
+    </script>
+</body>
+
+</html>

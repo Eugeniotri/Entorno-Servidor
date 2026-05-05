@@ -1,6 +1,6 @@
 <?php
 require_once "conexion.php";
-
+//recoger variables de formulario
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nombre_completo = $_POST["nombre_completo"] ?? "";
@@ -10,12 +10,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $genero = $_POST["genero"] ?? "";
     $pais = $_POST["pais"] ?? "";
 
-    // checkbox (especial)
+    // VALIDACIONES checkbox (especial)
+    if(empty($nombre_completo)||empty($email)||empty($telefono)){
+        die("los campos deben estar llenos");
+    }
+
+
     $terminos = isset($_POST["terminos"]);
     //para recoger los errores en un array
     $errores = [];
     //valido nombre
     if (strlen(trim($nombre_completo)) < 3) {
+        die("el nombre debetenr 3 carcteres minimos");
         $errores["nombre_completo"] = "Nombre debe tener minimo 3 caracteres";
         //tambien podría hacerlo con die("Nombre debe tener minimo 3 letras")
     }
@@ -30,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     }
     //valido fecha nacimiento
-    if (empty($fecha_nacimiento)) {
+    if (empty($fecha_nacimiento)||($fecha_nacimiento > date())) {
         $errores["fecha_nacimiento"] = "La fecha nacimiento obligatoria";
 
     }
@@ -50,11 +56,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     //ahora ya si todo es correcto errores[] estará vacio y introduzco en base dedatos
     if (empty($errores)) {
+        
         $sql = "insert into usuarios (nombre_completo, email, telefono, fecha_nacimiento, genero, pais) 
         VALUES(?,?,?,?,?,?)";
         $stmt = $pdo->prepare($sql);
+// $conn--->>>> $stmt->bind_params(ssssissss,$nombre,$email,$apeel,$numero,....);
+//$stmt->execute();
         $stmt->execute([$nombre_completo, $email, $telefono, $fecha_nacimiento, $genero, $pais]);
-
+        
         echo "<p style='color:green;'>Usuario guardado  correctamente</p>";
         echo "<a href='index.html'>Volver al formulario</a>";
 
